@@ -1,0 +1,356 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@500;700&family=Special+Elite&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #dbeafe; /* Bleu ciel doux */
+    background-image: radial-gradient(#bfdbfe 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+    font-family: 'Quicksand', sans-serif;
+    color: #1e293b;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   1. ÉCRAN D'ACCUEIL : NOTE SCRAPBOOK
+   ========================================= */
+.envelope-screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #dbeafe;
+    background-image: radial-gradient(#bfdbfe 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+    z-index: 50;
+    transition: opacity 0.7s ease, transform 0.7s ease, visibility 0.7s;
+}
+
+.envelope-screen.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.92);
+    pointer-events: none;
+}
+
+.letter-card-wrapper {
+    position: relative;
+    width: 440px;
+    max-width: 90vw;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.letter-card-wrapper:hover {
+    transform: scale(1.03) rotate(-0.5deg);
+}
+
+.clipboard-bg {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 15px 25px rgba(30, 58, 138, 0.15));
+}
+
+/* Texte machine à écrire aligné sur la feuille lignée */
+.typewriter-text {
+    position: absolute;
+    top: 31%;
+    left: 17%;
+    width: 62%;
+    height: 40%;
+    font-family: 'Special Elite', 'Courier New', monospace;
+    font-size: 0.92rem;
+    line-height: 1.55rem;
+    color: #2b231a;
+    transform: rotate(-3.5deg);
+    pointer-events: none;
+    user-select: none;
+}
+
+.typewriter-text .signature {
+    margin-top: 0.8rem;
+    line-height: 1.35rem;
+}
+
+.click-hint {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-family: 'Caveat', cursive;
+    font-size: 1.5rem;
+    color: #1e40af;
+    animation: gentlePulse 2s infinite ease-in-out;
+}
+
+@keyframes gentlePulse {
+    0%, 100% { opacity: 0.8; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(-5px); }
+}
+
+/* =========================================
+   2. APPLICATION & GRILLE DU CALENDRIER
+   ========================================= */
+.calendar-app {
+    padding: 2.5rem 3vw 6rem;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.cute-badge {
+    display: inline-block;
+    background: #ffffff;
+    color: #2563eb;
+    padding: 0.4rem 1.2rem;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.1);
+    margin-bottom: 0.8rem;
+}
+
+header h1 {
+    font-family: 'Caveat', cursive;
+    font-size: 3.2rem;
+    color: #1e3a8a;
+    letter-spacing: 1px;
+}
+
+header p {
+    color: #475569;
+    font-size: 1.1rem;
+    margin-top: 0.3rem;
+}
+
+/* Grille Scrapbook aérée & plein écran */
+.scrapbook-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 2.8rem 2.2rem;
+    max-width: 1300px;
+    width: 95vw;
+    padding: 2rem 1rem;
+}
+
+/* Carte façon polaroid / sticker */
+.box {
+    background: #ffffff;
+    border-radius: 12px;
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 8px 16px rgba(148, 163, 184, 0.25);
+    border: 2px solid #e2e8f0;
+    position: relative;
+    user-select: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Effet quinconce et petites rotations scrapbook */
+.box:nth-child(even) {
+    transform: translateY(12px) rotate(1.5deg);
+}
+
+.box:nth-child(odd) {
+    transform: translateY(-8px) rotate(-1.5deg);
+}
+
+.box:nth-child(3n) {
+    transform: rotate(2.5deg);
+}
+
+.box:hover {
+    transform: translateY(-8px) scale(1.08) rotate(0deg) !important;
+    box-shadow: 0 14px 24px rgba(59, 130, 246, 0.3);
+    z-index: 10;
+}
+
+/* Petit ruban adhésif / washi tape sur le haut des cartes */
+.box::before {
+    content: '';
+    position: absolute;
+    top: -9px;
+    width: 36px;
+    height: 14px;
+    background: rgba(191, 219, 254, 0.85);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.box-date {
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: #1e3a8a;
+}
+
+.box-cat {
+    font-size: 1.5rem;
+    margin-top: 0.3rem;
+}
+
+/* Case verrouillée */
+.box.locked {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.box.locked:hover {
+    transform: none !important;
+    box-shadow: 0 8px 16px rgba(148, 163, 184, 0.25);
+}
+
+/* =========================================
+   3. MODAL POP-UP (SURPRISES)
+   ========================================= */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(4px);
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    z-index: 100;
+}
+
+.modal-card {
+    background: #ffffff;
+    max-width: 460px;
+    width: 100%;
+    border-radius: 18px;
+    padding: 2.2rem 1.8rem;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    animation: scrapPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 3px solid #dbeafe;
+}
+
+@keyframes scrapPop {
+    from { transform: scale(0.8) rotate(-2deg); opacity: 0; }
+    to { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #94a3b8;
+}
+
+.close-btn:hover {
+    color: #475569;
+}
+
+.modal-card h2 {
+    font-family: 'Caveat', cursive;
+    font-size: 2.4rem;
+    color: #1d4ed8;
+}
+
+.modal-card p {
+    margin-top: 1rem;
+    font-size: 1.05rem;
+    color: #334155;
+    line-height: 1.6;
+}
+
+.modal-card img,
+.modal-card video {
+    max-width: 100%;
+    border-radius: 12px;
+    margin-top: 1.2rem;
+    border: 4px solid #f8fafc;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* =========================================
+   STICKERS DE CHATS (ÉCRAN D'ACCUEIL)
+   ========================================= */
+.deco-cat {
+    position: absolute;
+    width: 130px;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+    filter: drop-shadow(0 8px 16px rgba(30, 58, 138, 0.15));
+    animation: catFloat 3s ease-in-out infinite alternate;
+    z-index: 10;
+}
+
+/* En haut à gauche */
+.cat-top-left {
+    top: 10%;
+    left: 10%;
+    transform: rotate(-10deg);
+}
+
+/* En haut à droite */
+.cat-top-right {
+    top: 12%;
+    right: 10%;
+    transform: rotate(8deg);
+    animation-delay: 0.7s;
+}
+
+/* En bas à gauche */
+.cat-bottom-left {
+    bottom: 12%;
+    left: 12%;
+    transform: rotate(12deg);
+    animation-delay: 1.4s;
+}
+
+/* En bas à droite */
+.cat-bottom-right {
+    bottom: 10%;
+    right: 12%;
+    transform: rotate(-8deg);
+    animation-delay: 2.1s;
+}
+
+/* Petite animation douce de flottement */
+@keyframes catFloat {
+    0% {
+        transform: translateY(0px) rotate(var(--rot, 0deg));
+    }
+    100% {
+        transform: translateY(-10px) rotate(var(--rot, 0deg));
+    }
+}
+
+/* Adaptation pour écran de téléphone */
+@media (max-width: 768px) {
+    .deco-cat {
+        width: 80px;
+    }
+    .cat-top-left { top: 4%; left: 4%; }
+    .cat-top-right { top: 4%; right: 4%; }
+    .cat-bottom-left { bottom: 4%; left: 4%; }
+    .cat-bottom-right { bottom: 4%; right: 4%; }
+}

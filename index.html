@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pour mon amour ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+   <!-- ÉCRAN D'ACCUEIL : LE CLIPBOARD AVEC TON MOT DOUX & LES CHATS -->
+    <div id="envelopeScreen" class="envelope-screen">
+
+        <!-- 4 Petits chats disposés autour -->
+        <img src="images/chat1.png" class="deco-cat cat-top-left" alt="chat mignon">
+        <img src="images/chat2.png" class="deco-cat cat-top-right" alt="chat mignon">
+        <img src="images/chat3.png" class="deco-cat cat-bottom-left" alt="chat mignon">
+        <img src="images/chat4.png" class="deco-cat cat-bottom-right" alt="chat mignon">
+
+        <div class="letter-card-wrapper" id="openLetterBtn">
+            <!-- L'image de fond scrapbooking -->
+            <img src="images/lettre.png" alt="Presse-papier scrapbooking" class="clipboard-bg">
+
+            <!-- Le texte aligné sur la feuille -->
+            <div class="typewriter-text">
+                <p>Après plusieurs mois d'attente, il nous reste seulement 41 jours. Alors voici un petit quelque chose qui j'espère te fera patienter sagement,</p>
+                <p class="signature">Avec tout mon amour,<br><strong>Ta femme &lt;3</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENU DU CALENDRIER (S'AFFICHE APRÈS OUVERTURE) -->
+    <div id="calendarApp" class="calendar-app hidden">
+        <header>
+            <div class="cute-badge">✨ Compte à rebours tout doux ✨</div>
+            <h1>Jusqu'au 10 Janvier ❤️</h1>
+            <p>41 petites surprises, stickers et mots doux rien que pour toi !</p>
+        </header>
+
+        <main>
+            <!-- Grille en quinconce / désordre -->
+            <div class="scrapbook-grid" id="grid"></div>
+        </main>
+    </div>
+
+    <!-- POP-UP POUR VOIR LA SURPRISE DU JOUR -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-card">
+            <button class="close-btn" id="closeBtn">&times;</button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
