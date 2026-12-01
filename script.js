@@ -1,27 +1,47 @@
 // Verrouillage activé ! (Remets temporairement sur true si tu veux tester tes cases avant de l'envoyer)
-const TEST_MODE = false;
+const TEST_MODE = true;
 
 // Tes surprises du 1er déc au 10 janv
 const surprises = {
     1: { title: "1er Décembre", text: "Premier jour de notre calendrier mon amour, juste un petit mot pour te dire que je suis tellement fière de toi et d'être ta chérie. Je t'aime d'un amour eternel et même si ton anniversaire est finie,j'espère que tu vis chaque jour une fête avec moi hihi.", image: "images/1dec.jpg.jpeg", video: "" },
-    2: { title: "2 Décembre", text: "Pense bien à mettre ton écharpe aujourd'hui !", image: "", video: "" },
-    3: { title: "3 Décembre", text: "Bon pour un chocolat chaud géant ensemble.", image: "", video: "" },
-    4: { title: "4 Décembre", text: "Un souvenir que j'adore...", image: "", video: "" },
-    24: { title: "24 Décembre", text: "Joyeux Réveillon mon amour !", image: "", video: "" },
-    25: { title: "25 Décembre", text: "Joyeux Noël !", image: "", video: "" },
-    31: { title: "31 Décembre", text: "Dernière soirée de l'année, bientôt la suite ensemble !", image: "", video: "" },
-    32: { title: "1er Janvier", text: "Bonne année ! Plus que 9 jours !", image: "", video: "" },
-    41: { title: "10 Janvier", text: "LE GRAND JOUR ! On se retrouve enfin !", image: "", video: "" }
+    2: { title: "2 Décembre", text: "Joyeux 2 décembre mon coeur, tu les attendais patiemment ces photos mais ne t'inquiète pas tu vas être servis. Passes une belle journée mon ange.", image: "images/2dec.jpg", video: "" },
+    3: { title: "3 Décembre", text: "Bon pour un chocolat chaud géant ensemble.", image: "images/3dec.jpg.jpeg", video: "" },
+    4: { title: "4 Décembre", text: "Un souvenir que j'adore...", image: "images/4dec.jpg.jpeg", video: "" },
+    24: { title: "24 Décembre", text: "Joyeux Réveillon mon amour !", image: "images/24dec.jpg.jpeg", video: "" },
+    25: { title: "25 Décembre", text: "Joyeux Noël !", image: "images/25dec.jpg.jpeg", video: "" },
+    31: { title: "31 Décembre", text: "Dernière soirée de l'année, bientôt la suite ensemble !", image: "images/31dec.jpg.jpeg", video: "" },
+    32: { title: "1er Janvier", text: "Bonne année ! Plus que 9 jours !", image: "images/32jan.jpg.jpeg", video: "" },
+    41: { title: "10 Janvier", text: "LE GRAND JOUR ! On se retrouve enfin !", image: "images/41jan.jpg.jpeg", video: "" }
 };
 
-// 1. GESTION DU CLIC SUR LA NOTE D'ACCUEIL
+// 1. GESTION DU CLIC SUR LA NOTE D'ACCUEIL + MUSIQUE
 const openLetterBtn = document.getElementById('openLetterBtn');
 const envelopeScreen = document.getElementById('envelopeScreen');
 const calendarApp = document.getElementById('calendarApp');
+const bgMusic = document.getElementById('bgMusic');
+const musicToggle = document.getElementById('musicToggle');
+
+bgMusic.volume = 0.75; // Volume bien audible sans saturer
+let wasPlayingBeforeVideo = false;
 
 openLetterBtn.addEventListener('click', () => {
     envelopeScreen.classList.add('fade-out');
     calendarApp.classList.remove('hidden');
+    musicToggle.classList.remove('hidden');
+
+    bgMusic.play().catch(() => {
+        musicToggle.textContent = '🔇';
+    });
+});
+
+musicToggle.addEventListener('click', () => {
+    if (bgMusic.paused) {
+        bgMusic.play();
+        musicToggle.textContent = '🔊';
+    } else {
+        bgMusic.pause();
+        musicToggle.textContent = '🔇';
+    }
 });
 
 // 2. CRÉATION DES 41 JOURS DANS LE DÉSORDRE
@@ -85,6 +105,10 @@ randomizedDays.forEach((i) => {
         let mediaHtml = "";
 
         if (data.video) {
+            if (!bgMusic.paused) {
+                bgMusic.pause();
+                wasPlayingBeforeVideo = true;
+            }
             if (data.video.includes("youtube.com") || data.video.includes("youtu.be")) {
                 mediaHtml = `<iframe width="100%" height="250" src="${data.video}" frameborder="0" allowfullscreen style="margin-top:1rem;"></iframe>`;
             } else {
@@ -105,8 +129,17 @@ randomizedDays.forEach((i) => {
     grid.appendChild(box);
 });
 
-// Fermeture du pop-up
-closeBtn.addEventListener('click', () => modalOverlay.style.display = 'none');
+// Fermeture du pop-up (+ reprise de la musique après une vidéo)
+function closeModal() {
+    modalOverlay.style.display = 'none';
+    modalContent.innerHTML = '';
+    if (wasPlayingBeforeVideo) {
+        bgMusic.play();
+        wasPlayingBeforeVideo = false;
+    }
+}
+
+closeBtn.addEventListener('click', closeModal);
 modalOverlay.addEventListener('click', (e) => {
-    if (e.target === modalOverlay) modalOverlay.style.display = 'none';
+    if (e.target === modalOverlay) closeModal();
 });

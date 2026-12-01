@@ -330,6 +330,8 @@ header p {
 .modal-card {
     background: #fdfbf7;
     max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
     width: 100%;
     padding: 2rem 1.8rem 2.4rem;
     position: relative;
@@ -391,9 +393,38 @@ header p {
 .modal-card img,
 .modal-card video {
     max-width: 100%;
+    max-height: 52vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
     margin-top: 1.2rem;
     border: 8px solid #ffffff;
     outline: 1px solid #d8cfc2;
     box-shadow: 3px 6px 12px rgba(0, 0, 0, 0.18);
     transform: rotate(-1deg);
+}
+/* =========================================
+   5. BOUTON MUSIQUE FLOTTANT
+   ========================================= */
+.music-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #fdfbf7;
+    border: 2px solid #2c1e1a;
+    box-shadow: 3px 3px 0px #8b1e24;
+    font-size: 1.3rem;
+    cursor: pointer;
+    z-index: 90;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.2s ease;
+}
+
+.music-btn:hover {
+    transform: scale(1.1) rotate(-5deg);
 }
