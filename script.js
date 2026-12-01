@@ -1,10 +1,9 @@
-// TEST_MODE : laisse sur true pour tester toutes les cases !
-// Mets sur false avant de lui envoyer le lien.
-const TEST_MODE = true;
+// Verrouillage activé ! (Remets temporairement sur true si tu veux tester tes cases avant de l'envoyer)
+const TEST_MODE = false;
 
-// Tes surprises du 1er déc au 10 janv (sans émojis)
+// Tes surprises du 1er déc au 10 janv
 const surprises = {
-    1: { title: "1er Décembre", text: "Premier jour de notre calendrier ! Juste un petit mot pour te dire que je suis fière de toi et que je suis éperduement amoureuse de toi. Passe une belle premier journée mon homme", image: "", video: "" },
+    1: { title: "1er Décembre", text: "Premier jour de notre calendrier mon amour, juste un petit mot pour te dire que je suis tellement fière toi et d'être ta chérie. Je t'aime d'un amour eternel et même si ton anniversaire est finie,j'espère que tu vis chaque jour une fête avec moi hihi.", image: "", video: "" },
     2: { title: "2 Décembre", text: "Pense bien à mettre ton écharpe aujourd'hui !", image: "", video: "" },
     3: { title: "3 Décembre", text: "Bon pour un chocolat chaud géant ensemble.", image: "", video: "" },
     4: { title: "4 Décembre", text: "Un souvenir que j'adore...", image: "", video: "" },
@@ -31,9 +30,8 @@ const modalOverlay = document.getElementById('modalOverlay');
 const modalContent = document.getElementById('modalContent');
 const closeBtn = document.getElementById('closeBtn');
 
-const today = new Date();
-const currentDay = today.getDate();
-const currentMonth = today.getMonth() + 1;
+// Date et heure actuelles sur l'appareil qui ouvre le site
+const now = new Date();
 
 let dayIndexes = Array.from({ length: 41 }, (_, i) => i + 1);
 
@@ -52,30 +50,30 @@ randomizedDays.forEach((i) => {
     box.classList.add('box');
 
     let boxLabel = "";
-    let isUnlocked = TEST_MODE;
+    let unlockDate;
 
     if (i <= 31) {
+        // Mois de décembre 2026 (en JS, 11 = décembre)
         boxLabel = `${i} Déc`;
-        if (currentMonth === 12 && currentDay >= i) isUnlocked = true;
-        if (currentMonth === 1) isUnlocked = true;
+        unlockDate = new Date(2026, 11, i, 0, 0, 0);
     } else {
+        // Mois de janvier 2027 (en JS, 0 = janvier)
         const janDay = i - 31;
         boxLabel = `${janDay} Jan`;
-        if (currentMonth === 1 && currentDay >= janDay) isUnlocked = true;
+        unlockDate = new Date(2027, 0, janDay, 0, 0, 0);
     }
+
+    // Débloqué uniquement si la date du jour est atteinte (ou si TEST_MODE est à true)
+    const isUnlocked = TEST_MODE || (now >= unlockDate);
 
     if (!isUnlocked) {
         box.classList.add('locked');
     }
 
-    // Affichage épuré : uniquement la date
     box.innerHTML = `<span class="box-date">${boxLabel}</span>`;
 
     box.addEventListener('click', () => {
-        if (!isUnlocked) {
-            alert(`Patience gros tricheur ! Rendez-vous le ${boxLabel}.`);
-            return;
-        }
+        if (!isUnlocked) return; // Bloque totalement l'ouverture avant la date
 
         const data = surprises[i] || {
             title: boxLabel,

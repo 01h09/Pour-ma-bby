@@ -6,21 +6,36 @@
     box-sizing: border-box;
 }
 
+html {
+    background-color: #1e1614;
+}
+
 body {
-    /* Fond papier crème vintage ligné façon carnet / journal */
-    background-color: #f4efe6;
-    background-image: 
-        linear-gradient(90deg, transparent 79px, #d8a7a7 79px, #d8a7a7 81px, transparent 81px),
-        linear-gradient(#e2dacd 1px, transparent 1px);
-    background-size: 100% 100%, 100% 28px;
     font-family: 'Courier Prime', monospace;
     color: #2c1e1a;
     min-height: 100vh;
     overflow-x: hidden;
+    position: relative;
 }
 
 /* =========================================
-   1. ÉCRAN D'ACCUEIL : NOTE SCRAPBOOK
+   FOND GLOBAL : PHOTO FLOUTÉE & ASSOMBRIE
+   ========================================= */
+body::before {
+    content: '';
+    position: fixed;
+    inset: -20px; /* Évite les bords clairs dus au flou */
+    background-image: url('images/fond.jpg.jpeg'); /* Change en 'images/fond.jpg' si tu la renommes */
+    background-size: cover;
+    background-position: center 35%;
+    filter: blur(5px) brightness(0.62);
+    transform: scale(1.05);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* =========================================
+   1. ÉCRAN D'ACCUEIL : NOTE + CHATS
    ========================================= */
 .envelope-screen {
     position: fixed;
@@ -28,9 +43,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #f4efe6;
-    background-image: radial-gradient(#dcd3c4 1px, transparent 1px);
-    background-size: 18px 18px;
+    overflow: hidden;
     z-index: 50;
     transition: opacity 0.7s ease, transform 0.7s ease, visibility 0.7s;
 }
@@ -48,6 +61,8 @@ body {
     max-width: 90vw;
     cursor: pointer;
     transition: transform 0.3s ease;
+    text-align: center;
+    z-index: 5;
 }
 
 .letter-card-wrapper:hover {
@@ -58,7 +73,7 @@ body {
     width: 100%;
     height: auto;
     display: block;
-    filter: drop-shadow(4px 10px 15px rgba(44, 30, 26, 0.25));
+    filter: drop-shadow(4px 12px 20px rgba(0, 0, 0, 0.45));
 }
 
 .typewriter-text {
@@ -71,6 +86,7 @@ body {
     font-size: 0.92rem;
     line-height: 1.55rem;
     color: #2b1d19;
+    text-align: left;
     transform: rotate(-3.5deg);
     pointer-events: none;
     user-select: none;
@@ -94,15 +110,24 @@ body {
     box-shadow: 3px 3px 0px #2c1e1a;
 }
 
-/* Stickers de chats autour de la lettre */
+/* Stickers de chats entourés d'une bordure blanche découpée */
 .deco-cat {
     position: absolute;
     width: 135px;
     height: auto;
     pointer-events: none;
     user-select: none;
-    filter: drop-shadow(3px 6px 8px rgba(44, 30, 26, 0.25));
     z-index: 10;
+    filter:
+        drop-shadow(3px 0 0 #ffffff)
+        drop-shadow(-3px 0 0 #ffffff)
+        drop-shadow(0 3px 0 #ffffff)
+        drop-shadow(0 -3px 0 #ffffff)
+        drop-shadow(2px 2px 0 #ffffff)
+        drop-shadow(-2px -2px 0 #ffffff)
+        drop-shadow(2px -2px 0 #ffffff)
+        drop-shadow(-2px 2px 0 #ffffff)
+        drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
 }
 
 .cat-top-left { top: 8%; left: 9%; transform: rotate(-12deg); }
@@ -110,10 +135,20 @@ body {
 .cat-bottom-left { bottom: 10%; left: 11%; transform: rotate(11deg); }
 .cat-bottom-right { bottom: 8%; right: 11%; transform: rotate(-9deg); }
 
+@media (max-width: 768px) {
+    .deco-cat { width: 85px; }
+    .cat-top-left { top: 4%; left: 4%; }
+    .cat-top-right { top: 4%; right: 4%; }
+    .cat-bottom-left { bottom: 4%; left: 4%; }
+    .cat-bottom-right { bottom: 4%; right: 4%; }
+}
+
 /* =========================================
-   2. TITRE FAÇON LETTRES DÉCOUPÉES (RANSOM NOTE)
+   2. EN-TÊTE DU CALENDRIER
    ========================================= */
 .calendar-app {
+    position: relative;
+    z-index: 1;
     padding: 3rem 3vw 6rem;
     width: 100%;
     display: flex;
@@ -162,14 +197,15 @@ header h1 {
 
 header p {
     font-family: 'Caveat', cursive;
-    font-size: 1.6rem;
-    color: #5c2b29;
+    font-size: 1.7rem;
+    color: #fdfbf7;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
     margin-top: 1rem;
     transform: rotate(-1deg);
 }
 
 /* =========================================
-   3. GRILLE COLLAGE ORGANIQUE (TICKETS, TIMBRES, PAPIERS)
+   3. GRILLE COLLAGE ORGANIQUE
    ========================================= */
 .scrapbook-grid {
     display: grid;
@@ -177,10 +213,27 @@ header p {
     gap: 2.8rem 2.2rem;
     max-width: 1250px;
     width: 94vw;
-    padding: 1.5rem;
+    padding: 3rem 2.5rem;
+
+    /* Encadrement noir semi-transparent */
+    background: rgba(15, 10, 10, 0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 2px solid rgba(253, 251, 247, 0.28);
+    border-radius: 18px;
+    box-shadow: 
+        0 20px 50px rgba(0, 0, 0, 0.55),
+        inset 0 0 0 6px rgba(15, 10, 10, 0.35),
+        inset 0 0 0 7px rgba(230, 213, 184, 0.22);
 }
 
-/* Base commune des bouts de papier */
+@media (max-width: 768px) {
+    .scrapbook-grid {
+        padding: 2.2rem 1.3rem;
+        gap: 2.2rem 1.4rem;
+    }
+}
+
 .box {
     aspect-ratio: 1;
     display: flex;
@@ -191,10 +244,9 @@ header p {
     position: relative;
     user-select: none;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
-    box-shadow: 3px 5px 10px rgba(44, 30, 26, 0.18);
+    box-shadow: 3px 5px 10px rgba(44, 30, 26, 0.25);
 }
 
-/* VARIATION 1 : Ticket rétro beige dentelé */
 .box:nth-child(4n+1) {
     background: #e6d5b8;
     border: 2px dashed #8b1e24;
@@ -203,7 +255,6 @@ header p {
     font-family: 'Special Elite', monospace;
 }
 
-/* VARIATION 2 : Carte rouge bordeaux vintage (façon carte UNO / allumettes) */
 .box:nth-child(4n+2) {
     background: #8b1e24;
     color: #f4efe6;
@@ -215,7 +266,6 @@ header p {
     color: #f4efe6;
 }
 
-/* VARIATION 3 : Timbre-poste / papier kraft ligné */
 .box:nth-child(4n+3) {
     background-color: #fdfbf7;
     background-image: repeating-linear-gradient(transparent, transparent 18px, #d8a7a7 19px);
@@ -223,7 +273,6 @@ header p {
     transform: translateY(-4px) rotate(1.8deg);
 }
 
-/* VARIATION 4 : Bout de journal / papier rose poudré vintage */
 .box:nth-child(4n) {
     background: #ebd3d3;
     border: 1.5px solid #5c2b29;
@@ -232,7 +281,6 @@ header p {
     clip-path: polygon(2% 0%, 98% 2%, 100% 97%, 0% 99%);
 }
 
-/* Morceau de scotch kraft / masking tape sur chaque élément */
 .box::before {
     content: '';
     position: absolute;
@@ -259,23 +307,13 @@ header p {
     letter-spacing: 0.5px;
 }
 
-.box-cat {
-    font-size: 1.4rem;
-    margin-top: 0.35rem;
-}
-
-/* Case verrouillée (papier grisé vieilli) */
+/* Case verrouillée : exactement les mêmes couleurs, juste incliquable */
 .box.locked {
-    filter: grayscale(0.75) opacity(0.65);
-    cursor: not-allowed;
-}
-
-.box.locked:hover {
-    transform: none !important;
+    pointer-events: none;
 }
 
 /* =========================================
-   4. POP-UP FAÇON POLAROID / LECTEUR VINTAGE
+   4. POP-UP SURPRISE
    ========================================= */
 .modal-overlay {
     display: none;
@@ -301,7 +339,6 @@ header p {
     animation: scrapPop 0.3s ease-out;
 }
 
-/* Ruban adhésif en haut de la pop-up */
 .modal-card::before {
     content: 'MEMORIES';
     position: absolute;
@@ -359,62 +396,4 @@ header p {
     outline: 1px solid #d8cfc2;
     box-shadow: 3px 6px 12px rgba(0, 0, 0, 0.18);
     transform: rotate(-1deg);
-}
-
-/* =========================================
-   FEUILLES ARRACHÉES SUR LES CÔTÉS DE L'ÉCRAN
-   ========================================= */
-.torn-paper {
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    width: 85px;
-    pointer-events: none;
-    z-index: 60; /* Passe devant l'écran d'accueil ET le calendrier */
-}
-
-/* Bord gauche : papier kraft / journal ancien déchiré */
-.torn-left {
-    left: 0;
-    background-color: #e6d8c3;
-    background-image: repeating-linear-gradient(
-        0deg,
-        transparent,
-        transparent 14px,
-        rgba(139, 30, 36, 0.12) 15px
-    );
-    box-shadow: 4px 0 12px rgba(44, 30, 26, 0.15);
-    /* Découpe irrégulière façon papier déchiré à la main */
-    clip-path: polygon(
-        0% 0%, 82% 0%, 95% 4%, 74% 9%, 92% 14%, 78% 19%, 
-        98% 25%, 70% 31%, 89% 37%, 76% 43%, 94% 49%, 72% 55%, 
-        91% 61%, 80% 67%, 96% 73%, 75% 79%, 90% 85%, 71% 91%, 
-        88% 96%, 76% 100%, 0% 100%
-    );
-}
-
-/* Bord droit : papier ligné vintage déchiré */
-.torn-right {
-    right: 0;
-    background-color: #dfd0ba;
-    background-image: repeating-linear-gradient(
-        0deg,
-        transparent,
-        transparent 22px,
-        rgba(44, 30, 26, 0.14) 23px
-    );
-    box-shadow: -4px 0 12px rgba(44, 30, 26, 0.15);
-    clip-path: polygon(
-        18% 0%, 100% 0%, 100% 100%, 24% 100%, 8% 95%, 27% 89%, 
-        11% 83%, 29% 77%, 6% 71%, 25% 65%, 12% 59%, 28% 53%, 
-        9% 47%, 26% 41%, 14% 35%, 30% 29%, 7% 23%, 24% 17%, 
-        10% 11%, 22% 5%
-    );
-}
-
-/* Sur petit écran (téléphone), on affine les bandes pour ne pas gêner */
-@media (max-width: 768px) {
-    .torn-paper {
-        width: 24px;
-    }
 }
