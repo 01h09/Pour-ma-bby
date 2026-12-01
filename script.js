@@ -33,7 +33,7 @@ const closeBtn = document.getElementById('closeBtn');
 // Date et heure actuelles sur l'appareil qui ouvre le site
 const now = new Date();
 
-let dayIndexes = Array.from({ length: 41 }, (_, i) => i + 1);
+let dayIndexes = Array.from({ length: 42 }, (_, i) => i + 1);
 
 function shuffle(array) {
     for (let i = array.length - 1; i > 0; i--) {
