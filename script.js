@@ -1,24 +1,21 @@
 // TEST_MODE : laisse sur true pour tester toutes les cases !
-// Mets sur false avant d'envoyer le site à Maxence.
+// Mets sur false avant de lui envoyer le lien.
 const TEST_MODE = true;
 
-// Les petits stickers / émojis de chats goofy
-const catEmojis = ["🐱", "😸", "😽", "🐾", "🎀", "🐟", "💖", "✨"];
-
-// Tes surprises du 1er déc au 10 janv
+// Tes surprises du 1er déc au 10 janv (sans émojis)
 const surprises = {
-    1: { title: "1er Décembre 🎁", text: "Premier jour de notre calendrier ! J'ai trop hâte de te voir.", image: "" },
-    2: { title: "2 Décembre ❄️", text: "Pense bien à mettre ton écharpe aujourd'hui frr !", image: "" },
-    3: { title: "3 Décembre ☕", text: "Bon pour un chocolat chaud géant ensemble.", image: "" },
-    4: { title: "4 Décembre 📸", text: "Un souvenir que j'adore...", image: "" },
-    24: { title: "24 Décembre 🎄", text: "Joyeux Réveillon mon amour !", image: "" },
-    25: { title: "25 Décembre 🎅", text: "Joyeux Noël ! 🎁❤️", image: "" },
-    31: { title: "31 Décembre 🥂", text: "Dernière soirée de l'année, bientôt la suite ensemble !", image: "" },
-    32: { title: "1er Janvier 🎆", text: "Bonne année ! Plus que 9 jours !", image: "" },
-    41: { title: "10 Janvier ❤️", text: "LE GRAND JOUR ! J'arrive / on se retrouve enfin !", image: "" }
+    1: { title: "1er Décembre", text: "Premier jour de notre calendrier ! Juste un petit mot pour te dire que je suis fière de toi et que je suis éperduement amoureuse de toi. Passe une belle premier journée mon homme", image: "", video: "" },
+    2: { title: "2 Décembre", text: "Pense bien à mettre ton écharpe aujourd'hui !", image: "", video: "" },
+    3: { title: "3 Décembre", text: "Bon pour un chocolat chaud géant ensemble.", image: "", video: "" },
+    4: { title: "4 Décembre", text: "Un souvenir que j'adore...", image: "", video: "" },
+    24: { title: "24 Décembre", text: "Joyeux Réveillon mon amour !", image: "", video: "" },
+    25: { title: "25 Décembre", text: "Joyeux Noël !", image: "", video: "" },
+    31: { title: "31 Décembre", text: "Dernière soirée de l'année, bientôt la suite ensemble !", image: "", video: "" },
+    32: { title: "1er Janvier", text: "Bonne année ! Plus que 9 jours !", image: "", video: "" },
+    41: { title: "10 Janvier", text: "LE GRAND JOUR ! On se retrouve enfin !", image: "", video: "" }
 };
 
-// GESTION DU CLIC SUR LA NOTE SCRAPBOOK
+// 1. GESTION DU CLIC SUR LA NOTE D'ACCUEIL
 const openLetterBtn = document.getElementById('openLetterBtn');
 const envelopeScreen = document.getElementById('envelopeScreen');
 const calendarApp = document.getElementById('calendarApp');
@@ -36,12 +33,10 @@ const closeBtn = document.getElementById('closeBtn');
 
 const today = new Date();
 const currentDay = today.getDate();
-const currentMonth = today.getMonth() + 1; // 12 = Décembre, 1 = Janvier
+const currentMonth = today.getMonth() + 1;
 
-// Tableau des jours de 1 à 41
 let dayIndexes = Array.from({ length: 41 }, (_, i) => i + 1);
 
-// Fonction pour mélanger les cases aléatoirement
 function shuffle(array) {
     for (let i = array.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -50,14 +45,12 @@ function shuffle(array) {
     return array;
 }
 
-// On mélange les cases !
 const randomizedDays = shuffle(dayIndexes);
 
 randomizedDays.forEach((i) => {
     const box = document.createElement('div');
     box.classList.add('box');
 
-    // Libellé de la date
     let boxLabel = "";
     let isUnlocked = TEST_MODE;
 
@@ -75,30 +68,38 @@ randomizedDays.forEach((i) => {
         box.classList.add('locked');
     }
 
-    // Choisit un petit chat / sticker au hasard
-    const randomCat = catEmojis[i % catEmojis.length];
-
-    box.innerHTML = `
-        <span class="box-date">${boxLabel}</span>
-        <span class="box-cat">${randomCat}</span>
-    `;
+    // Affichage épuré : uniquement la date
+    box.innerHTML = `<span class="box-date">${boxLabel}</span>`;
 
     box.addEventListener('click', () => {
         if (!isUnlocked) {
-            alert(`Patience gros tricheur ! Rendez-vous le ${boxLabel} 🐾`);
+            alert(`Patience gros tricheur ! Rendez-vous le ${boxLabel}.`);
             return;
         }
 
         const data = surprises[i] || {
-            title: `${boxLabel} ✨`,
+            title: boxLabel,
             text: "Surprise en cours de préparation...",
-            image: ""
+            image: "",
+            video: ""
         };
+
+        let mediaHtml = "";
+
+        if (data.video) {
+            if (data.video.includes("youtube.com") || data.video.includes("youtu.be")) {
+                mediaHtml = `<iframe width="100%" height="250" src="${data.video}" frameborder="0" allowfullscreen style="margin-top:1rem;"></iframe>`;
+            } else {
+                mediaHtml = `<video controls src="${data.video}"></video>`;
+            }
+        } else if (data.image) {
+            mediaHtml = `<img src="${data.image}" alt="Souvenir">`;
+        }
 
         modalContent.innerHTML = `
             <h2>${data.title}</h2>
             <p>${data.text}</p>
-            ${data.image ? `<img src="${data.image}" alt="Souvenir">` : ''}
+            ${mediaHtml}
         `;
         modalOverlay.style.display = 'flex';
     });
@@ -106,7 +107,7 @@ randomizedDays.forEach((i) => {
     grid.appendChild(box);
 });
 
-// Fermeture de la pop-up
+// Fermeture du pop-up
 closeBtn.addEventListener('click', () => modalOverlay.style.display = 'none');
 modalOverlay.addEventListener('click', (e) => {
     if (e.target === modalOverlay) modalOverlay.style.display = 'none';

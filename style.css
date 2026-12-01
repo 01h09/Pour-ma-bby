@@ -1,17 +1,20 @@
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@500;700&family=Special+Elite&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Special+Elite&display=swap');
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-  
+
 body {
-    background-color: #dbeafe; /* Bleu ciel doux */
-    background-image: radial-gradient(#bfdbfe 1.5px, transparent 1.5px);
-    background-size: 24px 24px;
-    font-family: 'Quicksand', sans-serif;
-    color: #1e293b;
+    /* Fond papier crème vintage ligné façon carnet / journal */
+    background-color: #f4efe6;
+    background-image: 
+        linear-gradient(90deg, transparent 79px, #d8a7a7 79px, #d8a7a7 81px, transparent 81px),
+        linear-gradient(#e2dacd 1px, transparent 1px);
+    background-size: 100% 100%, 100% 28px;
+    font-family: 'Courier Prime', monospace;
+    color: #2c1e1a;
     min-height: 100vh;
     overflow-x: hidden;
 }
@@ -25,9 +28,9 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #dbeafe;
-    background-image: radial-gradient(#bfdbfe 1.5px, transparent 1.5px);
-    background-size: 24px 24px;
+    background-color: #f4efe6;
+    background-image: radial-gradient(#dcd3c4 1px, transparent 1px);
+    background-size: 18px 18px;
     z-index: 50;
     transition: opacity 0.7s ease, transform 0.7s ease, visibility 0.7s;
 }
@@ -35,7 +38,7 @@ body {
 .envelope-screen.fade-out {
     opacity: 0;
     visibility: hidden;
-    transform: scale(0.92);
+    transform: scale(0.94);
     pointer-events: none;
 }
 
@@ -48,27 +51,26 @@ body {
 }
 
 .letter-card-wrapper:hover {
-    transform: scale(1.03) rotate(-0.5deg);
+    transform: scale(1.03) rotate(-1deg);
 }
 
 .clipboard-bg {
     width: 100%;
     height: auto;
     display: block;
-    filter: drop-shadow(0 15px 25px rgba(30, 58, 138, 0.15));
+    filter: drop-shadow(4px 10px 15px rgba(44, 30, 26, 0.25));
 }
 
-/* Texte machine à écrire aligné sur la feuille lignée */
 .typewriter-text {
     position: absolute;
     top: 31%;
     left: 17%;
     width: 62%;
     height: 40%;
-    font-family: 'Special Elite', 'Courier New', monospace;
+    font-family: 'Special Elite', monospace;
     font-size: 0.92rem;
     line-height: 1.55rem;
-    color: #2b231a;
+    color: #2b1d19;
     transform: rotate(-3.5deg);
     pointer-events: none;
     user-select: none;
@@ -82,22 +84,37 @@ body {
 .click-hint {
     margin-top: 1.5rem;
     text-align: center;
-    font-family: 'Caveat', cursive;
-    font-size: 1.5rem;
-    color: #1e40af;
-    animation: gentlePulse 2s infinite ease-in-out;
+    font-family: 'Special Elite', monospace;
+    font-size: 1.05rem;
+    background: #8b1e24;
+    color: #f4efe6;
+    padding: 0.5rem 1rem;
+    display: inline-block;
+    transform: rotate(-1.5deg);
+    box-shadow: 3px 3px 0px #2c1e1a;
 }
 
-@keyframes gentlePulse {
-    0%, 100% { opacity: 0.8; transform: translateY(0); }
-    50% { opacity: 1; transform: translateY(-5px); }
+/* Stickers de chats autour de la lettre */
+.deco-cat {
+    position: absolute;
+    width: 135px;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+    filter: drop-shadow(3px 6px 8px rgba(44, 30, 26, 0.25));
+    z-index: 10;
 }
+
+.cat-top-left { top: 8%; left: 9%; transform: rotate(-12deg); }
+.cat-top-right { top: 10%; right: 9%; transform: rotate(9deg); }
+.cat-bottom-left { bottom: 10%; left: 11%; transform: rotate(11deg); }
+.cat-bottom-right { bottom: 8%; right: 11%; transform: rotate(-9deg); }
 
 /* =========================================
-   2. APPLICATION & GRILLE DU CALENDRIER
+   2. TITRE FAÇON LETTRES DÉCOUPÉES (RANSOM NOTE)
    ========================================= */
 .calendar-app {
-    padding: 2.5rem 3vw 6rem;
+    padding: 3rem 3vw 6rem;
     width: 100%;
     display: flex;
     flex-direction: column;
@@ -110,124 +127,162 @@ body {
 
 header {
     text-align: center;
-    margin-bottom: 3rem;
+    margin-bottom: 3.5rem;
+    max-width: 800px;
 }
 
 .cute-badge {
     display: inline-block;
-    background: #ffffff;
-    color: #2563eb;
-    padding: 0.4rem 1.2rem;
-    border-radius: 20px;
-    font-weight: 700;
+    background: #e8dcc8;
+    color: #8b1e24;
+    border: 1.5px dashed #8b1e24;
+    padding: 0.35rem 1rem;
+    font-family: 'Special Elite', monospace;
     font-size: 0.9rem;
-    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.1);
-    margin-bottom: 0.8rem;
+    letter-spacing: 1px;
+    transform: rotate(-2deg);
+    margin-bottom: 1rem;
+    box-shadow: 2px 3px 6px rgba(0,0,0,0.08);
 }
 
 header h1 {
-    font-family: 'Caveat', cursive;
-    font-size: 3.2rem;
-    color: #1e3a8a;
-    letter-spacing: 1px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 3rem;
+    color: #8b1e24;
+    background: #fdfbf7;
+    padding: 0.5rem 1.4rem;
+    display: inline-block;
+    border: 2px solid #2c1e1a;
+    box-shadow: 5px 5px 0px #8b1e24;
+    transform: rotate(1deg);
+    text-transform: uppercase;
+    letter-spacing: 2px;
 }
 
 header p {
-    color: #475569;
-    font-size: 1.1rem;
-    margin-top: 0.3rem;
+    font-family: 'Caveat', cursive;
+    font-size: 1.6rem;
+    color: #5c2b29;
+    margin-top: 1rem;
+    transform: rotate(-1deg);
 }
 
-/* Grille Scrapbook aérée & plein écran */
+/* =========================================
+   3. GRILLE COLLAGE ORGANIQUE (TICKETS, TIMBRES, PAPIERS)
+   ========================================= */
 .scrapbook-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
     gap: 2.8rem 2.2rem;
-    max-width: 1300px;
-    width: 95vw;
-    padding: 2rem 1rem;
+    max-width: 1250px;
+    width: 94vw;
+    padding: 1.5rem;
 }
 
-/* Carte façon polaroid / sticker */
+/* Base commune des bouts de papier */
 .box {
-    background: #ffffff;
-    border-radius: 12px;
     aspect-ratio: 1;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     cursor: pointer;
-    box-shadow: 0 8px 16px rgba(148, 163, 184, 0.25);
-    border: 2px solid #e2e8f0;
     position: relative;
     user-select: none;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 3px 5px 10px rgba(44, 30, 26, 0.18);
 }
 
-/* Effet quinconce et petites rotations scrapbook */
-.box:nth-child(even) {
-    transform: translateY(12px) rotate(1.5deg);
+/* VARIATION 1 : Ticket rétro beige dentelé */
+.box:nth-child(4n+1) {
+    background: #e6d5b8;
+    border: 2px dashed #8b1e24;
+    border-radius: 4px;
+    transform: translateY(-6px) rotate(-3deg);
+    font-family: 'Special Elite', monospace;
 }
 
-.box:nth-child(odd) {
-    transform: translateY(-8px) rotate(-1.5deg);
+/* VARIATION 2 : Carte rouge bordeaux vintage (façon carte UNO / allumettes) */
+.box:nth-child(4n+2) {
+    background: #8b1e24;
+    color: #f4efe6;
+    border: 4px solid #fdfbf7;
+    border-radius: 10px;
+    transform: translateY(10px) rotate(2.5deg);
+}
+.box:nth-child(4n+2) .box-date {
+    color: #f4efe6;
 }
 
-.box:nth-child(3n) {
-    transform: rotate(2.5deg);
+/* VARIATION 3 : Timbre-poste / papier kraft ligné */
+.box:nth-child(4n+3) {
+    background-color: #fdfbf7;
+    background-image: repeating-linear-gradient(transparent, transparent 18px, #d8a7a7 19px);
+    border: 3px dotted #7f5539;
+    transform: translateY(-4px) rotate(1.8deg);
 }
 
-.box:hover {
-    transform: translateY(-8px) scale(1.08) rotate(0deg) !important;
-    box-shadow: 0 14px 24px rgba(59, 130, 246, 0.3);
-    z-index: 10;
+/* VARIATION 4 : Bout de journal / papier rose poudré vintage */
+.box:nth-child(4n) {
+    background: #ebd3d3;
+    border: 1.5px solid #5c2b29;
+    border-radius: 2px;
+    transform: translateY(8px) rotate(-2.2deg);
+    clip-path: polygon(2% 0%, 98% 2%, 100% 97%, 0% 99%);
 }
 
-/* Petit ruban adhésif / washi tape sur le haut des cartes */
+/* Morceau de scotch kraft / masking tape sur chaque élément */
 .box::before {
     content: '';
     position: absolute;
-    top: -9px;
-    width: 36px;
-    height: 14px;
-    background: rgba(191, 219, 254, 0.85);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    top: -10px;
+    width: 42px;
+    height: 15px;
+    background: rgba(216, 195, 165, 0.78);
+    border-left: 1px dashed rgba(0,0,0,0.15);
+    border-right: 1px dashed rgba(0,0,0,0.15);
+    transform: rotate(-2deg);
+}
+
+.box:hover {
+    transform: scale(1.1) rotate(0deg) translateY(-6px) !important;
+    box-shadow: 6px 12px 20px rgba(139, 30, 36, 0.3);
+    z-index: 15;
 }
 
 .box-date {
+    font-family: 'Special Elite', monospace;
     font-weight: 700;
     font-size: 1.15rem;
-    color: #1e3a8a;
+    color: #5c161a;
+    letter-spacing: 0.5px;
 }
 
 .box-cat {
-    font-size: 1.5rem;
-    margin-top: 0.3rem;
+    font-size: 1.4rem;
+    margin-top: 0.35rem;
 }
 
-/* Case verrouillée */
+/* Case verrouillée (papier grisé vieilli) */
 .box.locked {
-    background: #f1f5f9;
-    border-color: #cbd5e1;
-    opacity: 0.65;
+    filter: grayscale(0.75) opacity(0.65);
     cursor: not-allowed;
 }
 
 .box.locked:hover {
     transform: none !important;
-    box-shadow: 0 8px 16px rgba(148, 163, 184, 0.25);
 }
 
 /* =========================================
-   3. MODAL POP-UP (SURPRISES)
+   4. POP-UP FAÇON POLAROID / LECTEUR VINTAGE
    ========================================= */
 .modal-overlay {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.45);
-    backdrop-filter: blur(4px);
+    background: rgba(44, 30, 26, 0.65);
+    backdrop-filter: blur(3px);
     justify-content: center;
     align-items: center;
     padding: 1rem;
@@ -235,122 +290,131 @@ header p {
 }
 
 .modal-card {
-    background: #ffffff;
-    max-width: 460px;
+    background: #fdfbf7;
+    max-width: 450px;
     width: 100%;
-    border-radius: 18px;
-    padding: 2.2rem 1.8rem;
+    padding: 2rem 1.8rem 2.4rem;
     position: relative;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    box-shadow: 8px 12px 0px #8b1e24, 0 20px 40px rgba(0, 0, 0, 0.4);
     text-align: center;
-    animation: scrapPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    border: 3px solid #dbeafe;
+    border: 2px solid #2c1e1a;
+    animation: scrapPop 0.3s ease-out;
+}
+
+/* Ruban adhésif en haut de la pop-up */
+.modal-card::before {
+    content: 'MEMORIES';
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-1.5deg);
+    background: #e6d5b8;
+    border: 1px dashed #8b1e24;
+    padding: 2px 14px;
+    font-family: 'Special Elite', monospace;
+    font-size: 0.75rem;
+    color: #8b1e24;
+    letter-spacing: 2px;
 }
 
 @keyframes scrapPop {
-    from { transform: scale(0.8) rotate(-2deg); opacity: 0; }
+    from { transform: scale(0.85) rotate(-3deg); opacity: 0; }
     to { transform: scale(1) rotate(0deg); opacity: 1; }
 }
 
 .close-btn {
     position: absolute;
-    top: 12px;
-    right: 16px;
+    top: 8px;
+    right: 14px;
     background: none;
     border: none;
     font-size: 1.8rem;
     cursor: pointer;
-    color: #94a3b8;
-}
-
-.close-btn:hover {
-    color: #475569;
+    color: #8b1e24;
+    font-family: 'Special Elite', monospace;
 }
 
 .modal-card h2 {
-    font-family: 'Caveat', cursive;
-    font-size: 2.4rem;
-    color: #1d4ed8;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 2rem;
+    color: #8b1e24;
+    border-bottom: 1.5px dashed #d8a7a7;
+    padding-bottom: 0.6rem;
 }
 
 .modal-card p {
-    margin-top: 1rem;
-    font-size: 1.05rem;
-    color: #334155;
+    margin-top: 1.1rem;
+    font-family: 'Special Elite', monospace;
+    font-size: 1rem;
+    color: #2c1e1a;
     line-height: 1.6;
 }
 
 .modal-card img,
 .modal-card video {
     max-width: 100%;
-    border-radius: 12px;
     margin-top: 1.2rem;
-    border: 4px solid #f8fafc;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    border: 8px solid #ffffff;
+    outline: 1px solid #d8cfc2;
+    box-shadow: 3px 6px 12px rgba(0, 0, 0, 0.18);
+    transform: rotate(-1deg);
 }
 
 /* =========================================
-   STICKERS DE CHATS (ÉCRAN D'ACCUEIL)
+   FEUILLES ARRACHÉES SUR LES CÔTÉS DE L'ÉCRAN
    ========================================= */
-.deco-cat {
-    position: absolute;
-    width: 130px;
-    height: auto;
+.torn-paper {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 85px;
     pointer-events: none;
-    user-select: none;
-    filter: drop-shadow(0 8px 16px rgba(30, 58, 138, 0.15));
-    animation: catFloat 3s ease-in-out infinite alternate;
-    z-index: 10;
+    z-index: 60; /* Passe devant l'écran d'accueil ET le calendrier */
 }
 
-/* En haut à gauche */
-.cat-top-left {
-    top: 10%;
-    left: 10%;
-    transform: rotate(-10deg);
+/* Bord gauche : papier kraft / journal ancien déchiré */
+.torn-left {
+    left: 0;
+    background-color: #e6d8c3;
+    background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 14px,
+        rgba(139, 30, 36, 0.12) 15px
+    );
+    box-shadow: 4px 0 12px rgba(44, 30, 26, 0.15);
+    /* Découpe irrégulière façon papier déchiré à la main */
+    clip-path: polygon(
+        0% 0%, 82% 0%, 95% 4%, 74% 9%, 92% 14%, 78% 19%, 
+        98% 25%, 70% 31%, 89% 37%, 76% 43%, 94% 49%, 72% 55%, 
+        91% 61%, 80% 67%, 96% 73%, 75% 79%, 90% 85%, 71% 91%, 
+        88% 96%, 76% 100%, 0% 100%
+    );
 }
 
-/* En haut à droite */
-.cat-top-right {
-    top: 12%;
-    right: 10%;
-    transform: rotate(8deg);
-    animation-delay: 0.7s;
+/* Bord droit : papier ligné vintage déchiré */
+.torn-right {
+    right: 0;
+    background-color: #dfd0ba;
+    background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 22px,
+        rgba(44, 30, 26, 0.14) 23px
+    );
+    box-shadow: -4px 0 12px rgba(44, 30, 26, 0.15);
+    clip-path: polygon(
+        18% 0%, 100% 0%, 100% 100%, 24% 100%, 8% 95%, 27% 89%, 
+        11% 83%, 29% 77%, 6% 71%, 25% 65%, 12% 59%, 28% 53%, 
+        9% 47%, 26% 41%, 14% 35%, 30% 29%, 7% 23%, 24% 17%, 
+        10% 11%, 22% 5%
+    );
 }
 
-/* En bas à gauche */
-.cat-bottom-left {
-    bottom: 12%;
-    left: 12%;
-    transform: rotate(12deg);
-    animation-delay: 1.4s;
-}
-
-/* En bas à droite */
-.cat-bottom-right {
-    bottom: 10%;
-    right: 12%;
-    transform: rotate(-8deg);
-    animation-delay: 2.1s;
-}
-
-/* Petite animation douce de flottement */
-@keyframes catFloat {
-    0% {
-        transform: translateY(0px) rotate(var(--rot, 0deg));
-    }
-    100% {
-        transform: translateY(-10px) rotate(var(--rot, 0deg));
-    }
-}
-
-/* Adaptation pour écran de téléphone */
+/* Sur petit écran (téléphone), on affine les bandes pour ne pas gêner */
 @media (max-width: 768px) {
-    .deco-cat {
-        width: 80px;
+    .torn-paper {
+        width: 24px;
     }
-    .cat-top-left { top: 4%; left: 4%; }
-    .cat-top-right { top: 4%; right: 4%; }
-    .cat-bottom-left { bottom: 4%; left: 4%; }
-    .cat-bottom-right { bottom: 4%; right: 4%; }
 }
