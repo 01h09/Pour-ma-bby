@@ -3,7 +3,7 @@ const TEST_MODE = false;
 
 // Tes surprises du 1er déc au 10 janv
 const surprises = {
-    1: { title: "1er Décembre", text: "Premier jour de notre calendrier mon amour, juste un petit mot pour te dire que je suis tellement fière de toi et d'être ta chérie. Je t'aime d'un amour eternel et même si ton anniversaire est finie,j'espère que tu vis chaque jour une fête avec moi hihi.", image: "images/1dec.jpg.JPEG", video: "" },
+    1: { title: "1er Décembre", text: "Premier jour de notre calendrier mon amour, juste un petit mot pour te dire que je suis tellement fière de toi et d'être ta chérie. Je t'aime d'un amour eternel et même si ton anniversaire est finie,j'espère que tu vis chaque jour une fête avec moi hihi.", image: "images/1dec.jpg.jpeg", video: "" },
     2: { title: "2 Décembre", text: "Pense bien à mettre ton écharpe aujourd'hui !", image: "", video: "" },
     3: { title: "3 Décembre", text: "Bon pour un chocolat chaud géant ensemble.", image: "", video: "" },
     4: { title: "4 Décembre", text: "Un souvenir que j'adore...", image: "", video: "" },
