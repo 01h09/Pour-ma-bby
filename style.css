@@ -110,14 +110,26 @@ body::before {
     box-shadow: 3px 3px 0px #2c1e1a;
 }
 
+/* Animation de rotation dans le sens des aiguilles d'une montre */
+@keyframes spinCat {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
 /* Stickers de chats entourés d'une bordure blanche découpée */
 .deco-cat {
     position: absolute;
     width: 135px;
     height: auto;
-    pointer-events: none;
+    pointer-events: auto; /* Permet de détecter le passage de la souris */
+    cursor: pointer;
     user-select: none;
     z-index: 10;
+    animation: spinCat 10s linear infinite; /* Vitesse normale : 1 tour en 10s */
     filter:
         drop-shadow(3px 0 0 #ffffff)
         drop-shadow(-3px 0 0 #ffffff)
@@ -130,10 +142,16 @@ body::before {
         drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
 }
 
-.cat-top-left { top: 8%; left: 9%; transform: rotate(-12deg); }
-.cat-top-right { top: 10%; right: 9%; transform: rotate(9deg); }
-.cat-bottom-left { bottom: 10%; left: 11%; transform: rotate(11deg); }
-.cat-bottom-right { bottom: 8%; right: 11%; transform: rotate(-9deg); }
+/* Accélération quand on passe la souris sur un chat */
+.deco-cat:hover {
+    animation-duration: 0.6s; /* Vitesse turbo : 1 tour en 0.6s */
+}
+
+/* Positions + angles de départ décalés */
+.cat-top-left { top: 8%; left: 9%; animation-delay: 0s; }
+.cat-top-right { top: 10%; right: 9%; animation-delay: -2.5s; }
+.cat-bottom-left { bottom: 10%; left: 11%; animation-delay: -5s; }
+.cat-bottom-right { bottom: 8%; right: 11%; animation-delay: -7.5s; }
 
 @media (max-width: 768px) {
     .deco-cat { width: 85px; }
