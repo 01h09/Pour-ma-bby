@@ -1,5 +1,5 @@
 // Verrouillage activé ! (Remets temporairement sur true si tu veux tester tes cases avant de l'envoyer)
-const TEST_MODE = true;
+const TEST_MODE = false;
 
 // Tes surprises du 1er déc au 10 janv
 const surprises = {
@@ -24,25 +24,25 @@ const musicToggle = document.getElementById('musicToggle');
 bgMusic.volume = 0.75; // Volume bien audible sans saturer
 let wasPlayingBeforeVideo = false;
 
-openLetterBtn.addEventListener('click', () => {
-    envelopeScreen.classList.add('fade-out');
-    calendarApp.classList.remove('hidden');
-    musicToggle.classList.remove('hidden');
+    openLetterBtn.addEventListener('click', () => {
+        envelopeScreen.classList.add('fade-out');
+        calendarApp.classList.remove('hidden');
+            musicToggle.classList.remove('hidden');
 
-    bgMusic.play().catch(() => {
-        musicToggle.textContent = '🔇';
+            bgMusic.play().catch(() => {
+                musicToggle.textContent = '🔇';
+            });
     });
-});
 
-musicToggle.addEventListener('click', () => {
-    if (bgMusic.paused) {
-        bgMusic.play();
-        musicToggle.textContent = '🔊';
-    } else {
-        bgMusic.pause();
-        musicToggle.textContent = '🔇';
-    }
-});
+    musicToggle.addEventListener('click', () => {
+        if (bgMusic.paused) {
+            bgMusic.play();
+            musicToggle.textContent = '🔊';
+        } else {
+            bgMusic.pause();
+            musicToggle.textContent = '🔇';
+        }
+    });
 
 // 2. CRÉATION DES 41 JOURS DANS LE DÉSORDRE
 const grid = document.getElementById('grid');
