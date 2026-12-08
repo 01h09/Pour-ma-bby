@@ -1,5 +1,5 @@
 // Verrouillage activé ! (Remets temporairement sur true si tu veux tester tes cases avant de l'envoyer)
-const TEST_MODE = true;
+const TEST_MODE = false;
 
 // Tes surprises du 1er déc au 10 janv
 const surprises = {
