@@ -450,3 +450,255 @@ header p {
     width: 100%;
     margin-top: 1.2rem;
 }
+/* =========================================
+   6. MOTS CROISÉS (CASE 8 DÉCEMBRE)
+   ========================================= */
+.modal-card.modal-card--wide {
+    max-width: 880px;
+    width: 95vw;
+    padding: 2rem 1.4rem 2.4rem;
+}
+
+.cw-wrapper {
+    margin-top: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.1rem;
+}
+
+.cw-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.7rem;
+    width: 100%;
+}
+
+.cw-progress {
+    font-family: 'Special Elite', monospace;
+    font-size: 0.92rem;
+    background: #e6d5b8;
+    color: #5c161a;
+    border: 1px dashed #8b1e24;
+    padding: 0.42rem 0.85rem;
+    border-radius: 4px;
+}
+
+.cw-btn {
+    font-family: 'Special Elite', monospace;
+    font-size: 0.9rem;
+    padding: 0.45rem 0.9rem;
+    border: 1.5px solid #2c1e1a;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 2px 2px 0px #2c1e1a;
+}
+
+.cw-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 3px 4px 0px #2c1e1a;
+}
+
+.cw-btn--hint {
+    background: #8b1e24;
+    color: #fdfbf7;
+}
+
+.cw-btn--reset {
+    background: #f4efe6;
+    color: #2c1e1a;
+}
+
+.cw-grid-scroll {
+    width: 100%;
+    overflow-x: auto;
+    padding: 0.4rem 0;
+    display: flex;
+    justify-content: center;
+}
+
+@media (max-width: 860px) {
+    .cw-grid-scroll {
+        justify-content: flex-start;
+    }
+}
+
+.cw-grid {
+    display: grid;
+    grid-template-columns: repeat(23, 33px);
+    grid-template-rows: repeat(15, 33px);
+    gap: 2px;
+    background: transparent;
+    padding: 4px;
+    user-select: none;
+}
+
+.cw-cell-empty {
+    width: 33px;
+    height: 33px;
+}
+
+.cw-cell {
+    position: relative;
+    width: 33px;
+    height: 33px;
+    background: #fdfbf7;
+    border: 1.5px solid #2c1e1a;
+    border-radius: 3px;
+    box-shadow: 1px 1px 0px rgba(44, 30, 26, 0.25);
+    transition: background-color 0.35s ease, transform 0.15s ease;
+}
+
+.cw-cell.is-word-highlight {
+    background: #f7eedc;
+}
+
+.cw-cell.is-active {
+    outline: 2.5px solid #8b1e24;
+    z-index: 3;
+    transform: scale(1.05);
+}
+
+.cw-cell-num {
+    position: absolute;
+    top: 1px;
+    left: 2px;
+    font-family: 'Courier Prime', monospace;
+    font-weight: 700;
+    font-size: 0.62rem;
+    line-height: 1;
+    color: #8b1e24;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.cw-cell.is-solved .cw-cell-num {
+    color: inherit;
+    opacity: 0.85;
+}
+
+.cw-cell.has-hyphen::after {
+    content: '-';
+    position: absolute;
+    right: -5px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-weight: 700;
+    color: #8b1e24;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.cw-input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: transparent;
+    text-align: center;
+    font-family: 'Special Elite', monospace;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #2c1e1a;
+    text-transform: uppercase;
+    padding-top: 4px;
+    outline: none;
+    caret-color: transparent;
+    cursor: pointer;
+}
+
+.cw-cell.is-solved .cw-input {
+    color: inherit;
+}
+
+/* Liste des définitions en bas */
+.cw-clues {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    width: 100%;
+    text-align: left;
+    background: #f7f1e6;
+    border: 1.5px dashed #8b1e24;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+}
+
+@media (max-width: 650px) {
+    .cw-clues {
+        grid-template-columns: 1fr;
+    }
+}
+
+.cw-clues h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: #8b1e24;
+    margin-bottom: 0.55rem;
+    border-bottom: 1px solid #d8a7a7;
+    padding-bottom: 0.25rem;
+}
+
+.cw-clue-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+}
+
+.cw-clue-item {
+    font-family: 'Special Elite', monospace;
+    font-size: 0.88rem;
+    line-height: 1.35;
+    color: #2c1e1a;
+    padding: 0.28rem 0.45rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.cw-clue-item:hover {
+    background: #e6d5b8;
+}
+
+.cw-clue-item.is-selected {
+    background: #ebd3d3;
+    font-weight: 700;
+}
+
+.cw-clue-item.is-done {
+    text-decoration: line-through;
+    opacity: 0.65;
+}
+
+.cw-clue-num {
+    color: #8b1e24;
+    font-weight: 700;
+    margin-right: 4px;
+}
+
+/* Bloc de victoire final */
+.cw-victory {
+    margin-top: 0.6rem;
+    padding: 1.3rem 1.1rem;
+    background: #fdfbf7;
+    border: 2px solid #8b1e24;
+    box-shadow: 4px 4px 0px #ebd3d3;
+    border-radius: 6px;
+    animation: scrapPop 0.4s ease-out;
+}
+
+.cw-victory h3 {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.5rem;
+    color: #8b1e24;
+    margin-bottom: 0.6rem;
+}
+
+.cw-victory p {
+    margin-top: 0.6rem;
+    font-size: 0.96rem;
+}
