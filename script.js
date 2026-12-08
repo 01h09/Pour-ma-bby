@@ -206,7 +206,7 @@ function renderCrossword(container) {
 
             <div class="cw-victory hidden" id="cwVictory">
                 <h3>Bravo mon amoureux !</h3>
-                <p>Bravo mon amoureux, tu es vraiment le meilleur. Voici la base principale pour moi de notre couple, j'espère que tu n'as pas trop utilisé d'indice ! Je voulais imiter le principe des jeux LinkedIn qui clairement on était la première activité de notre couple.</p>
+                <p>Bravo mon amoureux, tu es vraiment le meilleur. Voici la base principale pour moi de notre couple, j'espère que tu n'as pas trop utilisé d'indice ! Je voulais imiter le principe des jeux LinkedIn qui clairement ont été la première activité de notre couple.</p>
                 <p>Je t'aime plus que tout mon cœur, j'espère t'avoir amusé, passe la plus belle des journées.</p>
                 <img src="images/8dec.jpeg" alt="Nous">
             </div>
