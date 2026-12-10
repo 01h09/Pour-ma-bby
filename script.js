@@ -11,10 +11,16 @@ const surprises = {
     6: { title: "6 Décembre", text: "Après deux jours à regarder mon corps, il faut bien admirer notre amour. Je sais que c'est l'une de tes préférées alors voilà mon coeur. Seulement quelques heures après notre rencontre je savais déjà que ça allait être toi et moi pour l'éternité. Je me dois de te le rappeler mais je t'aime d'un amour infini, qui croît de jour en jour. Passes une merveilleuse journée mon Maxou.", image: "images/6dec.jpeg", video: "" },
     7: { title: "7 Décembre", text: "Parce que j'ai pour simple objectif de vie de me marier avec toi, je continue d'en réver chaque jours avec cette musique. Je m'imagine ne voir que toi, merveilleusement beau sur l'hotel, les larmes qui coulent sur nos joues mais dans nos coeurs il n'y a que joie et amour. Pour moi notre couple peut se résumer à cet instant. Je t'aime tellement.", image: "", video: "", music: "https://open.spotify.com/intl-fr/track/1X3T2J7S1s6aCIbmjFf2NG?si=5c6cad3702e0410e" },
     8: { title: "8 Décembre", type: "crossword" },
-    9: { title: "9 Décembre", text: "ça fait longtemps que tu n'as pas vue mon corps, alors voila même si on s'accorde celle-ci est vraiment plus artistique que sexy, qu'en penses-tu ? J'avoue qu'avec les effets de lumière s'est une de mes prefs. J'espère que je te plait. Bonne journée mon homme, ta femme qui t'aime plus que tout." , image: "images/9dec.jpg", video: "" },
-
+    9: { title: "9 Décembre", text: "ça fait longtemps que tu n'as pas vue mon corps, alors voila même si on s'accorde celle-ci est vraiment plus artistique que sexy, qu'en penses-tu ? J'avoue qu'avec les effets de lumière s'est une de mes prefs. J'espère que je te plait. Bonne journée mon homme, ta femme qui t'aime plus que tout.", image: "images/9dec.jpg", video: "" },
+    10: {
+        title: "10 Décembre",
+        type: "videoSequence",
+        text1: "Voici une petite vidéo qui prouve à quel point je t'aime.",
+        video1: "images/video_1.mp4",
+        text2: "Oups je me suis trompée, tiki tiki tiki regarde celle-ci hihi.",
+        video2: "images/video_2.mp4"
+    },
     13: { title: "13 Décembre", text: "Joyeux 11 mois mon amour <3. J'avoue que j'ai eu du mal à décider ce que je voulais te faire pour ce jour. Alors j'ai décidé de faire un date à distance et d'utiliser ton bon pour un repas. Cependant je veux manger avec toi ! Donc choisis toi un repas, je te le commande et on déguste ensemble. Bien sûr c'est toi qui choisit ce que nous faisons à côté. Parler, jouer, regarder quelque chose, tu as le choix ! Jespère que cela te plait, j'ai hâte de fêter nos un an ensemble. Je t'aime d'un amour inconditionnel. Ta femme <333", image: "images/13dec.jpeg", video: "", music: "" },
-
 
     24: { title: "24 Décembre", text: "Joyeux Réveillon mon amour !", image: "images/24dec.jpg.jpeg", video: "" },
     25: { title: "25 Décembre", text: "Joyeux Noël !", image: "images/25dec.jpg.jpeg", video: "" },
@@ -29,7 +35,7 @@ const surprises = {
 const CROSSWORD_WORDS = [
     { num: 1,  word: "COMMUNICATION",        dir: "down",   row: 0,  col: 2,  clue: "Notre réel point fort" },
     { num: 2,  word: "MARIAGE",              dir: "down",   row: 1,  col: 17, clue: "Mon objectif avec toi" },
-    { num: 3,  word: "TRACTOCROCS",          dir: "down",   row: 2,  col: 9,  clue: "Le premier mème que tu m'as montré" },
+    { num: 3,  word: "TRACTOCROCS",          dir: "down",   row: 2,  col: 9,  clue: "Le premier même que tu m'as montré" },
     { num: 4,  word: "EVIDENCE",             dir: "down",   row: 4,  col: 5,  clue: "Tu es mon..." },
     { num: 5,  word: "INCONDITIONNELLEMENT", dir: "across", row: 7,  col: 0,  clue: "Je t'aime..." },
     { num: 6,  word: "LEONBERG",             dir: "down",   row: 7,  col: 13, clue: "Notre futur chien" },
@@ -61,7 +67,6 @@ function renderCrossword(container) {
     const ROWS = 15;
     const COLS = 23;
 
-    // Construction de la carte des cases actives
     const cellMap = {};
     CROSSWORD_WORDS.forEach((w) => {
         for (let i = 0; i < w.word.length; i++) {
@@ -84,7 +89,6 @@ function renderCrossword(container) {
         }
     });
 
-    // Chargement de la sauvegarde éventuelle
     let saved = { letters: {}, solvedOrder: [] };
     try {
         const raw = localStorage.getItem(CW_STORAGE_KEY);
@@ -164,7 +168,6 @@ function renderCrossword(container) {
         }
     }
 
-    // HTML de base du jeu
     const acrossClues = CROSSWORD_WORDS.filter((w) => w.dir === "across");
     const downClues = CROSSWORD_WORDS.filter((w) => w.dir === "down");
 
@@ -221,7 +224,6 @@ function renderCrossword(container) {
     const inputRefs = {};
     const cellRefs = {};
 
-    // Génération des cases de la grille
     for (let r = 0; r < ROWS; r++) {
         for (let c = 0; c < COLS; c++) {
             const key = `${r},${c}`;
@@ -235,7 +237,6 @@ function renderCrossword(container) {
 
             const cellDiv = document.createElement("div");
             cellDiv.className = "cw-cell";
-            // Petit tiret visuel entre AIGUES et MORTES
             if (r === 14 && c === 16) {
                 cellDiv.classList.add("has-hyphen");
             }
@@ -257,7 +258,6 @@ function renderCrossword(container) {
             input.setAttribute("spellcheck", "false");
             input.value = userLetters[key] || "";
 
-            // Clic / sélection de case
             input.addEventListener("pointerdown", () => {
                 if (selectedCell.row === r && selectedCell.col === c && data.words.length > 1) {
                     currentDir = currentDir === "across" ? "down" : "across";
@@ -278,7 +278,6 @@ function renderCrossword(container) {
                 updateUI();
             });
 
-            // Saisie d'une lettre
             input.addEventListener("input", () => {
                 if (isCellSolved(key)) {
                     input.value = data.letter;
@@ -304,7 +303,6 @@ function renderCrossword(container) {
                 }
             });
 
-            // Navigation clavier (Effacer & Flèches)
             input.addEventListener("keydown", (e) => {
                 if (e.key === "Backspace") {
                     e.preventDefault();
@@ -407,14 +405,12 @@ function renderCrossword(container) {
             }
         });
 
-        // Mise à jour des définitions sélectionnées / barrées
         container.querySelectorAll(".cw-clue-item").forEach((li) => {
             const num = Number(li.dataset.num);
             li.classList.toggle("is-selected", num === activeWord.num);
             li.classList.toggle("is-done", solvedOrder.includes(num));
         });
 
-        // Compteur + affichage de la récompense finale
         progressEl.textContent = `${solvedOrder.length} / ${CROSSWORD_WORDS.length} mots trouvés`;
 
         if (solvedOrder.length === CROSSWORD_WORDS.length) {
@@ -430,7 +426,6 @@ function renderCrossword(container) {
         }
     }
 
-    // Clic sur une définition pour aller au mot correspondant
     container.querySelectorAll(".cw-clue-item").forEach((li) => {
         li.addEventListener("click", () => {
             const num = Number(li.dataset.num);
@@ -438,7 +433,6 @@ function renderCrossword(container) {
             if (!wordObj) return;
             currentDir = wordObj.dir;
 
-            // Cherche la première case non remplie du mot, sinon la 1re case
             let targetR = wordObj.row;
             let targetC = wordObj.col;
             for (let i = 0; i < wordObj.word.length; i++) {
@@ -457,11 +451,9 @@ function renderCrossword(container) {
         });
     });
 
-    // Bouton Indice
     hintBtn.addEventListener("click", () => {
         if (solvedOrder.length === CROSSWORD_WORDS.length) return;
 
-        // 1. Si la case actuelle est fausse ou vide, on la révèle
         const curKey = `${selectedCell.row},${selectedCell.col}`;
         const curCell = cellMap[curKey];
         if (curCell && userLetters[curKey] !== curCell.letter) {
@@ -473,7 +465,6 @@ function renderCrossword(container) {
             return;
         }
 
-        // 2. Sinon on cherche la prochaine case manquante du mot actif, puis de toute la grille
         const activeWord = getActiveWord();
         const searchOrder = [activeWord, ...CROSSWORD_WORDS.filter((w) => w.num !== activeWord.num)];
 
@@ -497,7 +488,6 @@ function renderCrossword(container) {
         }
     });
 
-    // Bouton Recommencer
     resetBtn.addEventListener("click", () => {
         if (!confirm("Tu veux vraiment remettre la grille à zéro ?")) return;
         userLetters = {};
@@ -514,7 +504,6 @@ function renderCrossword(container) {
         updateUI();
     });
 
-    // Initialisation visuelle
     checkCompletedWords();
     updateUI();
 }
@@ -527,6 +516,7 @@ const bgMusic = document.getElementById('bgMusic');
 const musicToggle = document.getElementById('musicToggle');
 
 bgMusic.volume = 0.75; // Volume bien audible sans saturer
+let wasPlayingBeforeVideo = false;
 
 openLetterBtn.addEventListener('click', () => {
     envelopeScreen.classList.add('fade-out');
@@ -539,6 +529,7 @@ openLetterBtn.addEventListener('click', () => {
 });
 
 musicToggle.addEventListener('click', () => {
+    wasPlayingBeforeVideo = false;
     if (bgMusic.paused) {
         bgMusic.play();
         musicToggle.textContent = '🔊';
@@ -547,6 +538,26 @@ musicToggle.addEventListener('click', () => {
         musicToggle.textContent = '🔇';
     }
 });
+
+// Coupe automatiquement la musique de fond dès qu'une vidéo démarre
+function attachVideoAudioControl(container) {
+    const videos = container.querySelectorAll('video');
+    videos.forEach((vid) => {
+        vid.addEventListener('play', () => {
+            if (!bgMusic.paused) {
+                wasPlayingBeforeVideo = true;
+                bgMusic.pause();
+                musicToggle.textContent = '🔇';
+            }
+            // Met en pause l'autre vidéo si elle tourne déjà
+            videos.forEach((otherVid) => {
+                if (otherVid !== vid && !otherVid.paused) {
+                    otherVid.pause();
+                }
+            });
+        });
+    });
+}
 
 // 2. CRÉATION DES 42 JOURS DANS LE DÉSORDRE
 const grid = document.getElementById('grid');
@@ -607,10 +618,42 @@ randomizedDays.forEach((i) => {
             video: ""
         };
 
-        // Si c'est la case mots croisés (8 Décembre)
+        // Case mots croisés (8 Décembre)
         if (data.type === "crossword") {
             modalCard.classList.add('modal-card--wide');
             renderCrossword(modalContent);
+            modalOverlay.style.display = 'flex';
+            return;
+        }
+
+        // Case séquence de deux vidéos (10 Décembre)
+        if (data.type === "videoSequence") {
+            modalCard.classList.remove('modal-card--wide');
+            modalContent.innerHTML = `
+                <h2>${data.title}</h2>
+                <div class="video-step-1">
+                    <p>${data.text1}</p>
+                    <video id="seqVideo1" controls playsinline preload="metadata" src="${data.video1}"></video>
+                </div>
+                <div id="videoStep2" class="video-step-2 hidden">
+                    <p>${data.text2}</p>
+                    <video id="seqVideo2" controls playsinline preload="metadata" src="${data.video2}"></video>
+                </div>
+            `;
+
+            const seqVideo1 = modalContent.querySelector('#seqVideo1');
+            const videoStep2 = modalContent.querySelector('#videoStep2');
+
+            seqVideo1.addEventListener('ended', () => {
+                if (videoStep2.classList.contains('hidden')) {
+                    videoStep2.classList.remove('hidden');
+                    setTimeout(() => {
+                        videoStep2.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }, 100);
+                }
+            });
+
+            attachVideoAudioControl(modalContent);
             modalOverlay.style.display = 'flex';
             return;
         }
@@ -623,7 +666,7 @@ randomizedDays.forEach((i) => {
             if (data.video.includes("youtube.com") || data.video.includes("youtu.be")) {
                 mediaHtml += `<iframe width="100%" height="250" src="${data.video}" frameborder="0" allowfullscreen style="margin-top:1rem;"></iframe>`;
             } else {
-                mediaHtml += `<video controls src="${data.video}"></video>`;
+                mediaHtml += `<video controls playsinline preload="metadata" src="${data.video}"></video>`;
             }
         }
 
@@ -652,17 +695,28 @@ randomizedDays.forEach((i) => {
             <p>${data.text}</p>
             ${mediaHtml}
         `;
+        attachVideoAudioControl(modalContent);
         modalOverlay.style.display = 'flex';
     });
 
     grid.appendChild(box);
 });
 
-// Fermeture du pop-up (et coupe la musique/vidéo automatiquement !)
+// Fermeture du pop-up (coupe les vidéos et relance la musique de fond si elle jouait avant)
 function closeModal() {
+    modalContent.querySelectorAll('video').forEach((v) => v.pause());
     modalOverlay.style.display = 'none';
     modalCard.classList.remove('modal-card--wide');
     modalContent.innerHTML = '';
+
+    if (wasPlayingBeforeVideo) {
+        wasPlayingBeforeVideo = false;
+        bgMusic.play().then(() => {
+            musicToggle.textContent = '🔊';
+        }).catch(() => {
+            musicToggle.textContent = '🔇';
+        });
+    }
 }
 
 closeBtn.addEventListener('click', closeModal);
