@@ -20,6 +20,14 @@ const surprises = {
         text2: "Oups je me suis trompée, tiki tiki tiki regarde celle-ci hihi.",
         video2: "images/video_2.mp4"
     },
+    11: { title: "11 Décembre", text: "C'est bon je t'autorise à jouer à ton Lego Ninjago, j'espère que tu ne vas pas m'oublier pour autant snif snif SNIF, profite bien ma bby, je t'aimeeeee.", image: "images/11dec.jpg", video: "", music: "https://open.spotify.com/intl-fr/track/1Q6h73UKeNO0AtA1TRS3tL?si=e506216bda374aa9" },
+    12: {
+        title: "12 Décembre",
+        type: "wordsearch",
+        victoryTitle: "Bravo mon amour !",
+        victoryText: "Mais naaaan t'as tout trouvé t'es trop fort, encore une fois j'espère que t'as pas utilisé que des indices mais va s'y c'est eukay ptdrrr. Pour te récompenser tu peux choisir de soit voir mes seins, soit mes fesses, soit rien du tout bwhahah, alors ?",
+        victoryImage: "images/12dec.jpg"
+    },
     13: { title: "13 Décembre", text: "Joyeux 11 mois mon amour <3. J'avoue que j'ai eu du mal à décider ce que je voulais te faire pour ce jour. Alors j'ai décidé de faire un date à distance et d'utiliser ton bon pour un repas. Cependant je veux manger avec toi ! Donc choisis toi un repas, je te le commande et on déguste ensemble. Bien sûr c'est toi qui choisit ce que nous faisons à côté. Parler, jouer, regarder quelque chose, tu as le choix ! Jespère que cela te plait, j'ai hâte de fêter nos un an ensemble. Je t'aime d'un amour inconditionnel. Ta femme <333", image: "images/13dec.jpeg", video: "", music: "" },
 
     24: { title: "24 Décembre", text: "Joyeux Réveillon mon amour !", image: "images/24dec.jpg.jpeg", video: "" },
@@ -28,6 +36,8 @@ const surprises = {
     32: { title: "1er Janvier", text: "Bonne année ! Plus que 9 jours !", image: "images/32jan.jpg.jpeg", video: "" },
     41: { title: "10 Janvier", text: "LE GRAND JOUR ! On se retrouve enfin !", image: "images/41jan.jpg.jpeg", video: "" }
 };
+
+let activeModalCleanup = null;
 
 // =========================================
 // DONNÉES & LOGIQUE DES MOTS CROISÉS (CASE 8)
@@ -508,6 +518,397 @@ function renderCrossword(container) {
     updateUI();
 }
 
+// =========================================
+// DONNÉES & LOGIQUE DES MOTS MÊLÉS (CASE 12)
+// =========================================
+const WORDSEARCH_WORDS = [
+    { id: "GATITO",       label: "Gatito",       row: 4,  col: 5,  dr: 0, dc: 1 },
+    { id: "POLYNESIE",    label: "Polynésie",    row: 4,  col: 12, dr: 1, dc: 0 },
+    { id: "OSCILLOSCOPE", label: "Oscilloscope", row: 0,  col: 1,  dr: 0, dc: 1 },
+    { id: "DODO",         label: "Dodo",         row: 1,  col: 10, dr: 0, dc: 1 },
+    { id: "NINJA",        label: "Ninja",        row: 5,  col: 6,  dr: 1, dc: 1 },
+    { id: "BITE",         label: "Bite",         row: 3,  col: 5,  dr: 0, dc: 1 },
+    { id: "SOUMISE",      label: "Soumise",      row: 1,  col: 2,  dr: 0, dc: 1 },
+    { id: "TENDRESSE",    label: "Tendresse",    row: 11, col: 2,  dr: 0, dc: 1 },
+    { id: "MAXOUPIXOU",   label: "Maxoupixou",   row: 2,  col: 13, dr: 1, dc: 0 },
+    { id: "INFINI",       label: "Infini",       row: 5,  col: 2,  dr: 1, dc: 0 },
+    { id: "CACA",         label: "Caca",         row: 12, col: 8,  dr: 0, dc: 1 },
+    { id: "MONTPELLIER",  label: "Montpellier",  row: 13, col: 2,  dr: 0, dc: 1 },
+    { id: "FESSES",       label: "Fesses",       row: 12, col: 1,  dr: 0, dc: 1 },
+    { id: "SEXE",         label: "Sexe",         row: 9,  col: 3,  dr: 0, dc: 1 },
+    { id: "MERVEILLEUX",  label: "Merveilleux",  row: 1,  col: 0,  dr: 1, dc: 0 },
+    { id: "LINKEDIN",     label: "LinkedIn",     row: 3,  col: 2,  dr: 1, dc: 1 },
+    { id: "CHIENNE",      label: "Chienne",      row: 3,  col: 1,  dr: 1, dc: 0 },
+    { id: "AMOUR",        label: "Amour",        row: 10, col: 3,  dr: 0, dc: 1 },
+    { id: "BISEXUEL",     label: "Bisexuel",     row: 3,  col: 11, dr: 1, dc: 0 },
+    { id: "FIANCAILLE",   label: "Fiançaille",   row: 2,  col: 2,  dr: 0, dc: 1 }
+];
+
+// Lettres de remplissage fixes (14x14) sur lesquelles les 20 mots viennent se placer
+const WS_FILLER_ROWS = [
+    "POSCILLOSCOPER",
+    "MRSOUMISEPDODO",
+    "EUFIANCAILLETM",
+    "RCLMNBITEPUBRA",
+    "VHTIRGATITOIPX",
+    "EIIMNPNLRTASOO",
+    "IENRDKAILOMELU",
+    "LNFPMOEUNCRXYP",
+    "LNIRATPDMJQUNI",
+    "EENSEXEOIRAEEX",
+    "URIAMOURTNVLSO",
+    "XPTENDRESSERIU",
+    "AFESSESLCACAER",
+    "LBMONTPELLIERT"
+];
+
+// Dégradé progressif de 20 tons rouges/roses pastels (du plus doux au plus soutenu)
+const WS_PASTEL_RED_SHADES = [
+    { bg: "#FEF0F3", text: "#4A1219" },
+    { bg: "#FDE7EC", text: "#4A1219" },
+    { bg: "#FCDEE5", text: "#4A1219" },
+    { bg: "#FBD4DD", text: "#4A1219" },
+    { bg: "#FACAD5", text: "#4A1219" },
+    { bg: "#F8BFCD", text: "#4A1219" },
+    { bg: "#F6B4C4", text: "#4A1219" },
+    { bg: "#F4A9BB", text: "#3D0D13" },
+    { bg: "#F19DB1", text: "#3D0D13" },
+    { bg: "#EE91A8", text: "#3D0D13" },
+    { bg: "#EB859E", text: "#2C090E" },
+    { bg: "#E77994", text: "#2C090E" },
+    { bg: "#E36D8A", text: "#FFFFFF" },
+    { bg: "#DE6180", text: "#FFFFFF" },
+    { bg: "#D95576", text: "#FFFFFF" },
+    { bg: "#D3496C", text: "#FFFFFF" },
+    { bg: "#CC3E62", text: "#FFFFFF" },
+    { bg: "#C43358", text: "#FFFFFF" },
+    { bg: "#BB294E", text: "#FFFFFF" },
+    { bg: "#B02045", text: "#FFFFFF" }
+];
+
+const WS_STORAGE_KEY = "calendrier_maxence_ws12_v2";
+
+function renderWordSearch(container, data) {
+    const SIZE = 14;
+
+    // Construction de la matrice 14x14
+    const board = WS_FILLER_ROWS.map((rowStr) => rowStr.split(""));
+    const wordCellsMap = {};
+
+    WORDSEARCH_WORDS.forEach((w) => {
+        const coords = [];
+        for (let i = 0; i < w.id.length; i++) {
+            const r = w.row + i * w.dr;
+            const c = w.col + i * w.dc;
+            board[r][c] = w.id[i];
+            coords.push(`${r},${c}`);
+        }
+        wordCellsMap[w.id] = coords;
+    });
+
+    // Chargement de la progression sauvegardée
+    let solvedOrder = [];
+    try {
+        const raw = localStorage.getItem(WS_STORAGE_KEY);
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.solvedOrder)) solvedOrder = parsed.solvedOrder;
+        }
+    } catch (e) {}
+
+    let hintedWordIds = new Set();
+    let isDragging = false;
+    let startCell = null;
+    let anchorCell = null;
+    let currentSelection = [];
+
+    function saveState() {
+        try {
+            localStorage.setItem(WS_STORAGE_KEY, JSON.stringify({ solvedOrder }));
+        } catch (e) {}
+    }
+
+    const victoryImgHtml = data.victoryImage
+        ? `<img src="${data.victoryImage}" alt="Nous">`
+        : "";
+
+    container.innerHTML = `
+        <h2>${data.title}</h2>
+        <div class="ws-wrapper">
+            <div class="cw-toolbar">
+                <span class="cw-progress" id="wsProgress">0 / ${WORDSEARCH_WORDS.length} mots trouvés</span>
+                <button type="button" class="cw-btn cw-btn--hint" id="wsHintBtn">💡 Indice</button>
+                <button type="button" class="cw-btn cw-btn--reset" id="wsResetBtn">🔄 Recommencer</button>
+            </div>
+
+            <div class="ws-grid-wrap">
+                <div class="ws-grid" id="wsGrid"></div>
+            </div>
+
+            <div class="ws-word-list" id="wsWordList">
+                ${WORDSEARCH_WORDS.map((w) => `
+                    <span class="ws-word-tag" data-id="${w.id}">${w.label}</span>
+                `).join("")}
+            </div>
+
+            <div class="cw-victory hidden" id="wsVictory">
+                <h3>${data.victoryTitle || "Bravo mon amour !"}</h3>
+                <p>${data.victoryText || ""}</p>
+                ${victoryImgHtml}
+            </div>
+        </div>
+    `;
+
+    const gridEl = container.querySelector("#wsGrid");
+    const progressEl = container.querySelector("#wsProgress");
+    const hintBtn = container.querySelector("#wsHintBtn");
+    const resetBtn = container.querySelector("#wsResetBtn");
+    const victoryEl = container.querySelector("#wsVictory");
+    const cellRefs = {};
+
+    // Création des 196 cases
+    for (let r = 0; r < SIZE; r++) {
+        for (let c = 0; c < SIZE; c++) {
+            const cell = document.createElement("div");
+            cell.className = "ws-cell";
+            cell.dataset.row = r;
+            cell.dataset.col = c;
+            cell.textContent = board[r][c];
+            gridEl.appendChild(cell);
+            cellRefs[`${r},${c}`] = cell;
+        }
+    }
+
+    // Calcule la ligne droite (horizontale, verticale ou diagonale 45°) entre deux cases
+    function getLineCells(a, b, snapToOctant = true) {
+        const dr = b.row - a.row;
+        const dc = b.col - a.col;
+        if (dr === 0 && dc === 0) return [`${a.row},${a.col}`];
+
+        let stepR = 0;
+        let stepC = 0;
+        let steps = 0;
+
+        if (snapToOctant) {
+            const octant = Math.round(Math.atan2(dr, dc) / (Math.PI / 4));
+            const dirs = {
+                0: [0, 1],
+                1: [1, 1],
+                2: [1, 0],
+                3: [1, -1],
+                4: [0, -1],
+                "-4": [0, -1],
+                "-3": [-1, -1],
+                "-2": [-1, 0],
+                "-1": [-1, 1]
+            };
+            [stepR, stepC] = dirs[octant] || [0, 0];
+            steps = Math.max(Math.abs(dr), Math.abs(dc));
+        } else {
+            if (dr !== 0 && dc !== 0 && Math.abs(dr) !== Math.abs(dc)) return null;
+            stepR = Math.sign(dr);
+            stepC = Math.sign(dc);
+            steps = Math.max(Math.abs(dr), Math.abs(dc));
+        }
+
+        const cells = [];
+        for (let k = 0; k <= steps; k++) {
+            const r = a.row + k * stepR;
+            const c = a.col + k * stepC;
+            if (r < 0 || r >= SIZE || c < 0 || c >= SIZE) break;
+            cells.push(`${r},${c}`);
+        }
+        return cells;
+    }
+
+    function checkSelection(cells) {
+        if (!cells || cells.length < 2) return false;
+        const forwardStr = cells.map((k) => {
+            const [r, c] = k.split(",").map(Number);
+            return board[r][c];
+        }).join("");
+        const reverseStr = forwardStr.split("").reverse().join("");
+
+        const foundWord = WORDSEARCH_WORDS.find(
+            (w) => !solvedOrder.includes(w.id) && (w.id === forwardStr || w.id === reverseStr)
+        );
+
+        if (foundWord) {
+            solvedOrder.push(foundWord.id);
+            hintedWordIds.delete(foundWord.id);
+            saveState();
+            return true;
+        }
+        return false;
+    }
+
+    function updateUI() {
+        const cellShadeMap = {};
+        solvedOrder.forEach((wordId, idx) => {
+            const shade = WS_PASTEL_RED_SHADES[Math.min(idx, WS_PASTEL_RED_SHADES.length - 1)];
+            (wordCellsMap[wordId] || []).forEach((key) => {
+                cellShadeMap[key] = shade;
+            });
+        });
+
+        const hintedStartKeys = new Set();
+        hintedWordIds.forEach((wordId) => {
+            if (!solvedOrder.includes(wordId)) {
+                const firstKey = wordCellsMap[wordId]?.[0];
+                if (firstKey) hintedStartKeys.add(firstKey);
+            }
+        });
+
+        const selectingSet = new Set(currentSelection);
+        const anchorKey = anchorCell ? `${anchorCell.row},${anchorCell.col}` : null;
+
+        Object.keys(cellRefs).forEach((key) => {
+            const el = cellRefs[key];
+            const shade = cellShadeMap[key];
+
+            el.classList.toggle("is-selecting", selectingSet.has(key));
+            el.classList.toggle("is-anchor", key === anchorKey && !isDragging);
+            el.classList.toggle("is-hinted", hintedStartKeys.has(key) && !shade);
+
+            if (shade) {
+                el.classList.add("is-solved");
+                el.style.backgroundColor = shade.bg;
+                el.style.color = shade.text;
+            } else {
+                el.classList.remove("is-solved");
+                el.style.backgroundColor = "";
+                el.style.color = "";
+            }
+        });
+
+        container.querySelectorAll(".ws-word-tag").forEach((tag) => {
+            const id = tag.dataset.id;
+            const idx = solvedOrder.indexOf(id);
+            if (idx !== -1) {
+                const shade = WS_PASTEL_RED_SHADES[Math.min(idx, WS_PASTEL_RED_SHADES.length - 1)];
+                tag.classList.add("is-found");
+                tag.style.backgroundColor = shade.bg;
+                tag.style.color = shade.text;
+            } else {
+                tag.classList.remove("is-found");
+                tag.style.backgroundColor = "";
+                tag.style.color = "";
+            }
+        });
+
+        progressEl.textContent = `${solvedOrder.length} / ${WORDSEARCH_WORDS.length} mots trouvés`;
+
+        if (solvedOrder.length === WORDSEARCH_WORDS.length) {
+            const wasHidden = victoryEl.classList.contains("hidden");
+            victoryEl.classList.remove("hidden");
+            if (wasHidden) {
+                setTimeout(() => {
+                    victoryEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                }, 100);
+            }
+        } else {
+            victoryEl.classList.add("hidden");
+        }
+    }
+
+    function getCellFromPoint(x, y) {
+        const el = document.elementFromPoint(x, y);
+        if (!el || !el.classList.contains("ws-cell")) return null;
+        return { row: Number(el.dataset.row), col: Number(el.dataset.col) };
+    }
+
+    gridEl.addEventListener("pointerdown", (e) => {
+        const cell = e.target.closest(".ws-cell");
+        if (!cell) return;
+        e.preventDefault();
+
+        const pos = { row: Number(cell.dataset.row), col: Number(cell.dataset.col) };
+        isDragging = true;
+        startCell = pos;
+        currentSelection = [`${pos.row},${pos.col}`];
+        updateUI();
+    });
+
+    const handlePointerMove = (e) => {
+        if (!isDragging || !startCell) return;
+        const hoverPos = getCellFromPoint(e.clientX, e.clientY);
+        if (!hoverPos) return;
+        currentSelection = getLineCells(startCell, hoverPos, true);
+        updateUI();
+    };
+
+    const handlePointerUp = () => {
+        if (!isDragging) return;
+        isDragging = false;
+
+        if (currentSelection.length > 1) {
+            checkSelection(currentSelection);
+            anchorCell = null;
+        } else if (startCell) {
+            // Mode clic-clic : clic sur la 1re lettre puis sur la dernière lettre
+            if (!anchorCell) {
+                anchorCell = startCell;
+            } else if (anchorCell.row === startCell.row && anchorCell.col === startCell.col) {
+                anchorCell = null;
+            } else {
+                const line = getLineCells(anchorCell, startCell, false);
+                if (line && checkSelection(line)) {
+                    anchorCell = null;
+                } else {
+                    anchorCell = startCell;
+                }
+            }
+        }
+
+        startCell = null;
+        currentSelection = [];
+        updateUI();
+    };
+
+    window.addEventListener("pointermove", handlePointerMove);
+    window.addEventListener("pointerup", handlePointerUp);
+    window.addEventListener("pointercancel", handlePointerUp);
+
+    activeModalCleanup = () => {
+        window.removeEventListener("pointermove", handlePointerMove);
+        window.removeEventListener("pointerup", handlePointerUp);
+        window.removeEventListener("pointercancel", handlePointerUp);
+    };
+
+    // Bouton Indice : met en évidence la première lettre d'un mot non trouvé
+    hintBtn.addEventListener("click", () => {
+        const remaining = WORDSEARCH_WORDS.filter((w) => !solvedOrder.includes(w.id));
+        if (remaining.length === 0) return;
+
+        const unhinted = remaining.filter((w) => !hintedWordIds.has(w.id));
+        if (unhinted.length > 0) {
+            const pick = unhinted[Math.floor(Math.random() * unhinted.length)];
+            hintedWordIds.add(pick.id);
+        } else {
+            const pick = remaining[0];
+            solvedOrder.push(pick.id);
+            hintedWordIds.delete(pick.id);
+            saveState();
+        }
+        updateUI();
+    });
+
+    // Bouton Recommencer
+    resetBtn.addEventListener("click", () => {
+        if (!confirm("Tu veux vraiment recommencer le mots mêlés depuis le début ?")) return;
+        solvedOrder = [];
+        hintedWordIds.clear();
+        anchorCell = null;
+        currentSelection = [];
+        try {
+            localStorage.removeItem(WS_STORAGE_KEY);
+        } catch (e) {}
+        updateUI();
+    });
+
+    updateUI();
+}
+
 // 1. GESTION DU CLIC SUR LA NOTE D'ACCUEIL + MUSIQUE
 const openLetterBtn = document.getElementById('openLetterBtn');
 const envelopeScreen = document.getElementById('envelopeScreen');
@@ -549,7 +950,6 @@ function attachVideoAudioControl(container) {
                 bgMusic.pause();
                 musicToggle.textContent = '🔇';
             }
-            // Met en pause l'autre vidéo si elle tourne déjà
             videos.forEach((otherVid) => {
                 if (otherVid !== vid && !otherVid.paused) {
                     otherVid.pause();
@@ -611,6 +1011,11 @@ randomizedDays.forEach((i) => {
     box.addEventListener('click', () => {
         if (!isUnlocked) return; // Bloque totalement l'ouverture avant la date
 
+        if (activeModalCleanup) {
+            activeModalCleanup();
+            activeModalCleanup = null;
+        }
+
         const data = surprises[i] || {
             title: boxLabel,
             text: "Surprise en cours de préparation...",
@@ -622,6 +1027,14 @@ randomizedDays.forEach((i) => {
         if (data.type === "crossword") {
             modalCard.classList.add('modal-card--wide');
             renderCrossword(modalContent);
+            modalOverlay.style.display = 'flex';
+            return;
+        }
+
+        // Case mots mêlés (12 Décembre)
+        if (data.type === "wordsearch") {
+            modalCard.classList.add('modal-card--wide');
+            renderWordSearch(modalContent, data);
             modalOverlay.style.display = 'flex';
             return;
         }
@@ -704,6 +1117,10 @@ randomizedDays.forEach((i) => {
 
 // Fermeture du pop-up (coupe les vidéos et relance la musique de fond si elle jouait avant)
 function closeModal() {
+    if (activeModalCleanup) {
+        activeModalCleanup();
+        activeModalCleanup = null;
+    }
     modalContent.querySelectorAll('video').forEach((v) => v.pause());
     modalOverlay.style.display = 'none';
     modalCard.classList.remove('modal-card--wide');

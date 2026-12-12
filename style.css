@@ -711,3 +711,118 @@ header p {
     border-top: 1.5px dashed #d8a7a7;
     animation: scrapPop 0.4s ease-out;
 }
+/* =========================================
+   8. MOTS MÊLÉS (CASE 12 DÉCEMBRE)
+   ========================================= */
+@media (max-width: 600px) {
+    .modal-card.modal-card--wide {
+        padding: 1.6rem 0.75rem 2rem;
+    }
+}
+
+.ws-wrapper {
+    margin-top: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.1rem;
+}
+
+.ws-grid-wrap {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.ws-grid {
+    display: grid;
+    grid-template-columns: repeat(14, clamp(19px, 5.5vw, 35px));
+    grid-template-rows: repeat(14, clamp(19px, 5.5vw, 35px));
+    gap: 2px;
+    padding: 6px;
+    background: #f4efe6;
+    border: 2px solid #2c1e1a;
+    border-radius: 8px;
+    box-shadow: 4px 4px 0px #8b1e24;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+}
+
+@media (max-width: 500px) {
+    .ws-grid {
+        gap: 1.5px;
+        padding: 4px;
+    }
+}
+
+.ws-cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fdfbf7;
+    border: 1px solid #d8cfc2;
+    border-radius: 4px;
+    font-family: 'Special Elite', monospace;
+    font-size: clamp(0.7rem, 2.7vw, 1.05rem);
+    font-weight: 700;
+    color: #2c1e1a;
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.12s ease, border-color 0.2s ease;
+}
+
+.ws-cell.is-selecting {
+    background: #f5b8c6 !important;
+    color: #4a1219 !important;
+    border-color: #8b1e24;
+    transform: scale(1.06);
+    z-index: 3;
+}
+
+.ws-cell.is-anchor {
+    outline: 2px solid #8b1e24;
+    z-index: 4;
+}
+
+.ws-cell.is-hinted {
+    border: 2px dashed #8b1e24;
+    background: #f7eedc;
+    animation: wsHintPulse 0.9s ease-in-out 2;
+}
+
+.ws-cell.is-solved {
+    border-color: rgba(44, 30, 26, 0.25);
+}
+
+@keyframes wsHintPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.16); }
+}
+
+.ws-word-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+    width: 100%;
+    background: #f7f1e6;
+    border: 1.5px dashed #8b1e24;
+    border-radius: 8px;
+    padding: 0.9rem;
+}
+
+.ws-word-tag {
+    font-family: 'Special Elite', monospace;
+    font-size: 0.88rem;
+    padding: 0.3rem 0.65rem;
+    background: #fdfbf7;
+    border: 1px solid #8b1e24;
+    border-radius: 20px;
+    color: #2c1e1a;
+    transition: all 0.3s ease;
+}
+
+.ws-word-tag.is-found {
+    text-decoration: line-through;
+    border-color: transparent;
+}
